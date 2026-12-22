@@ -236,7 +236,32 @@ def cmd_open(args):
     print(f"[{tool}] {len(merged['files'])} file(s) -> {target}")
     if tool == "verdi" and not getattr(args, "no_run", False):
         return _launch_verdi(task_dir, args.top or [])
+    if tool == "vcs" and not getattr(args, "no_run", False):
+        return _run_vcs(task_dir, args.top or [])
     return 0
+
+
+def _run_vcs(task_dir, tops):
+    import shutil
+    import subprocess
+    vcs = shutil.which("vcs")
+    if vcs is None:
+        print("[vcs] 未找到 vcs 可执行文件(先 source env.sh / module load vcs);filelist.f 已生成")
+        return 0
+    cmd = [vcs, "-full64", "-sverilog", "-timescale=1ns/1ps", "-f", "filelist.f"]
+    if tops:
+        cmd += ["-top", tops[0]]
+    cmd += ["-l", "comp.log", "-o", "simv"]
+    simv = task_dir / "simv"
+    if simv.exists():
+        simv.unlink()
+    print(f"[vcs] 编译: {' '.join(cmd)}  (cwd={task_dir})")
+    rc = subprocess.call(cmd, cwd=task_dir)
+    if rc == 0 and simv.exists():
+        print(f"[vcs] 编译成功 -> {simv}")
+        return 0
+    print(f"[vcs] 编译失败(rc={rc}),详见 {task_dir / 'comp.log'}")
+    return rc or 1
 
 
 def _launch_verdi(task_dir, tops):
@@ -567,6 +592,7 @@ def build_parser():
 
     vcs = sub.add_parser("vcs")
     vcs.add_argument("--top", nargs="*")
+    vcs.add_argument("--no-run", action="store_true", help="只生成 filelist,不执行 VCS 编译")
 
     dc = sub.add_parser("dc")
     dc.add_argument("--top", nargs="*")
