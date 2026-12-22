@@ -234,11 +234,39 @@ def cmd_open(args):
     lines = [f"+incdir+{d}" for d in merged["incdirs"]] + [f"+define+{d}" for d in merged["defines"]] + merged["files"]
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"[{tool}] {len(merged['files'])} file(s) -> {target}")
-    if tool == "verdi" and not getattr(args, "no_run", False):
-        return _launch_verdi(task_dir, args.top or [])
     if tool == "vcs" and not getattr(args, "no_run", False):
         return _run_vcs(task_dir, args.top or [])
+    if tool == "verdi":
+        if getattr(args, "com", False):
+            rc = _verdi_compile(task_dir, args.top or [])
+            if rc:
+                return rc
+        if not getattr(args, "no_run", False):
+            return _launch_verdi(task_dir, args.top or [])
     return 0
+
+
+def _verdi_compile(task_dir, tops):
+    import shutil
+    import subprocess
+    verdi = shutil.which("verdi")
+    if verdi is None:
+        print("[verdi] 未找到 verdi 可执行文件(先 source env.sh / module load verdi);filelist.f 已生成")
+        return 1
+    cmd = [verdi, "-batch", "-nologo", "-sv", "-f", "filelist.f"]
+    if tops:
+        cmd += ["-top", tops[0]]
+    print(f"[verdi] 编译: {' '.join(cmd)}  (cwd={task_dir})")
+    rc = subprocess.call(cmd, cwd=task_dir)
+    log = task_dir / "verdiLog" / "compiler.log"
+    errors = 0
+    if log.exists():
+        errors = sum(1 for line in log.read_text(errors="ignore").splitlines() if line.startswith("*Error*"))
+    if rc == 0 and errors == 0:
+        print(f"[verdi] 编译完成(0 error),日志 {log}")
+        return 0
+    print(f"[verdi] 编译失败(rc={rc}, {errors} error),详见 {log}")
+    return rc or 1
 
 
 def _run_vcs(task_dir, tops):
@@ -275,7 +303,7 @@ def _launch_verdi(task_dir, tops):
     if not os.environ.get("DISPLAY"):
         print(f"[verdi] 无 DISPLAY,无法打开 GUI。手动打开: cd {task_dir} && verdi -f filelist.f")
         return 0
-    cmd = [verdi, "-f", "filelist.f"]
+    cmd = [verdi, "-sv", "-f", "filelist.f"]
     if tops:
         cmd += ["-top", tops[0]]
     with open(task_dir / "verdi.log", "w") as log:
@@ -589,6 +617,7 @@ def build_parser():
     verdi = sub.add_parser("verdi")
     verdi.add_argument("--top", nargs="*")
     verdi.add_argument("--no-run", action="store_true", help="只生成 filelist,不启动 Verdi GUI")
+    verdi.add_argument("--com", action="store_true", help="先做 Verdi 批处理编译(导入/elaborate),再打开 GUI")
 
     vcs = sub.add_parser("vcs")
     vcs.add_argument("--top", nargs="*")

@@ -103,7 +103,7 @@ soc-itg set DIR <path>
 
 | 命令 | 作用 |
 |------|------|
-| `soc-itg verdi [--top ..] [--no-run]` | 聚合 filelist → `<eda_dir>/<repo>/verdi/filelist.f`，并**启动 Verdi GUI**（`--no-run` 只生成） |
+| `soc-itg verdi [--top ..] [--com] [--no-run]` | 聚合 filelist → `<eda_dir>/<repo>/verdi/filelist.f`；`--com` 先做**批处理编译**，默认再**启动 GUI**；`--no-run` 不开 GUI |
 | `soc-itg vcs [--top ..] [--no-run]` | 聚合 filelist → `<eda_dir>/<repo>/vcs/filelist.f`，并**执行 VCS 编译**（产出 `simv`；`--no-run` 只生成） |
 | `soc-itg dc --top [..]` | 聚合 filelist → `<eda_dir>/<repo>/dc/filelist.f` |
 | `soc-itg flow <syn\|cdc_check\|upf_check\|lint_check\|sdc_check> [--top]` | 按 `<repo>_info.yaml` 跑对应 flow（当前 dry-run） |
@@ -113,8 +113,11 @@ soc-itg set DIR <path>
 - 聚合按 `soc.yaml` 的 `dependence` 顺序展开各 repo 的 `<repo>_info.yaml` filelist；
   `verdi/vcs` 取 sim 类，`dc` 取 syn 类；展开 `${workspace_dir}`。
 - 合并内容：`+incdir+…`、`+define+…`、源文件路径。
-- `verdi` 默认在该任务目录后台启动 `verdi -f filelist.f [-top <top>]`，日志写 `verdi.log`；
+- `verdi` 默认在该任务目录后台启动 `verdi -sv -f filelist.f [-top <top>]`，日志写 `verdi.log`；
   找不到 `verdi`（未 `source env.sh` / 未 `module load verdi`）或无 `DISPLAY` 时只生成 filelist 并给出提示。
+- `verdi --com` 先执行批处理编译 `verdi -batch -nologo -sv -f filelist.f [-top <top>]`（无需 DISPLAY），
+  依据返回码 + `verdiLog/compiler.log` 中 `*Error*` 行数判定成败；有错误则返回非 0 且不再打开 GUI。
+  `verdi --com --no-run` = 只做编译，适合无显示环境 / CI。
 - `vcs` 默认在该任务目录执行
   `vcs -full64 -sverilog -timescale=1ns/1ps -f filelist.f [-top <top>] -l comp.log -o simv`，
   日志 `comp.log`；`simv` 生成且返回码为 0 视为成功，否则返回非 0。找不到 `vcs` 时只生成 filelist。
