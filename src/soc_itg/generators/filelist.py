@@ -84,6 +84,13 @@ def collect_files(repo, top_name=None):
         for file_set in comp.file_sets:
             for item in file_set.files:
                 entries.append((str(repo.path / item.name), item.file_type))
+    for sub in ("rtl", "glue"):
+        src_dir = repo.path / sub
+        if src_dir.exists():
+            for f in sorted(src_dir.rglob("*")):
+                if f.suffix in (".v", ".sv", ".svh"):
+                    file_type = "verilogSource" if f.suffix == ".v" else "systemVerilogSource"
+                    entries.append((str(f), file_type))
     generated_rtl = repo.path / "generated" / "rtl"
     if generated_rtl.exists():
         for f in sorted(generated_rtl.rglob("*")):

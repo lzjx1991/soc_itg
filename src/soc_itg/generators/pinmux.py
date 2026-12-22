@@ -76,7 +76,7 @@ def _bist_active(pinmux: Pinmux):
         grouped.setdefault(entry.bist_mode, []).append((entry.pad, entry.value))
     terms = []
     for _, conds in grouped.items():
-        and_terms = " & ".join(f"({_san(pad)}_din == 1'b{value})" for pad, value in conds)
+        and_terms = " & ".join(f"({_pad_key(pad)}_din == 1'b{value})" for pad, value in conds)
         terms.append(f"({and_terms})")
     return " | ".join(terms)
 
@@ -128,6 +128,13 @@ def generate_pinmux(soc: SoC, pinmux: Pinmux, reg_map, cfg_meta, addr_width=8, d
     lines.append("")
 
     active = _bist_active(pinmux)
+    for pad in pinmux.digital_pads():
+        p = _pad_key(pad.name)
+        lines.append(f"  wire {p}_dout;")
+        lines.append(f"  wire {p}_oe;")
+        lines.append(f"  wire {p}_ie;")
+        lines.append(f"  wire {p}_din;")
+    lines.append("")
     lines.append(f"  wire bist_active = {active};")
     lines.append("")
 

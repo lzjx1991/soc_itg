@@ -117,6 +117,17 @@ soc-itg set DIR <path>
   找不到 `verdi`（未 `source env.sh` / 未 `module load verdi`）或无 `DISPLAY` 时只生成 filelist 并给出提示。
 - 后续会在各任务目录 copy 对应 EDA 脚本（verdi.tcl / dc.tcl 等，待做）。
 
+手动编译（VCS，已验证）：
+
+```bash
+soc-itg vcs --top itg_demo_top            # 先生成 <eda_dir>/<repo>/vcs/filelist.f
+cd <eda_dir>/<repo>/vcs
+vcs -full64 -sverilog -timescale=1ns/1ps -f filelist.f -top itg_demo_top -l comp.log -o simv
+./simv                                    # 运行(需自行提供 TB/激励)
+```
+
+需要调试波形/Verdi 交互时加 `-debug_access+all -kdb`，并用 `-debug_region+cell+encrypt` 之类按需裁剪。
+
 > flow 的脚本/工具适配（Tcl driver、tool 封装、parser）是 `soc-itg` 工具的**公共库**，多项目共享，不放进项目 repo；项目只提供 `<repo>_info.yaml`。
 
 ## 9. 其他

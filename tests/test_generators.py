@@ -86,7 +86,7 @@ class PinmuxRegistersTest(unittest.TestCase):
         text = generate_pinmux(soc, pm, reg_map, cfg_meta)
         self.assertIn("module dut_pinmux", text)
         self.assertIn("pad_wrapper", text)
-        self.assertIn("pad_a_din", text)
+        self.assertIn("wire bist_active = ((a_din == 1'b1))", text)
         self.assertIn("ip_cpu_paddr", text)
         self.assertIn("o_sel_a_sel", text)
         self.assertEqual(text.count("assign a_dout"), 1)
