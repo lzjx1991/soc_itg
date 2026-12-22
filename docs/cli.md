@@ -103,7 +103,7 @@ soc-itg set DIR <path>
 
 | 命令 | 作用 |
 |------|------|
-| `soc-itg verdi --top [..]` | 聚合 filelist → `<eda_dir>/<repo>/verdi/filelist.f` |
+| `soc-itg verdi [--top ..] [--no-run]` | 聚合 filelist → `<eda_dir>/<repo>/verdi/filelist.f`，并**启动 Verdi GUI**（`--no-run` 只生成） |
 | `soc-itg vcs --top [..]` | 聚合 filelist → `<eda_dir>/<repo>/vcs/filelist.f` |
 | `soc-itg dc --top [..]` | 聚合 filelist → `<eda_dir>/<repo>/dc/filelist.f` |
 | `soc-itg flow <syn\|cdc_check\|upf_check\|lint_check\|sdc_check> [--top]` | 按 `<repo>_info.yaml` 跑对应 flow（当前 dry-run） |
@@ -113,6 +113,8 @@ soc-itg set DIR <path>
 - 聚合按 `soc.yaml` 的 `dependence` 顺序展开各 repo 的 `<repo>_info.yaml` filelist；
   `verdi/vcs` 取 sim 类，`dc` 取 syn 类；展开 `${workspace_dir}`。
 - 合并内容：`+incdir+…`、`+define+…`、源文件路径。
+- `verdi` 默认在该任务目录后台启动 `verdi -f filelist.f [-top <top>]`，日志写 `verdi.log`；
+  找不到 `verdi`（未 `source env.sh` / 未 `module load verdi`）或无 `DISPLAY` 时只生成 filelist 并给出提示。
 - 后续会在各任务目录 copy 对应 EDA 脚本（verdi.tcl / dc.tcl 等，待做）。
 
 > flow 的脚本/工具适配（Tcl driver、tool 封装、parser）是 `soc-itg` 工具的**公共库**，多项目共享，不放进项目 repo；项目只提供 `<repo>_info.yaml`。

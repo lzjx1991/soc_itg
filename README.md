@@ -49,7 +49,7 @@ cd /home/server/wrk/itg_demo                   # demo workspace
 soc-itg set DIR $PWD/eda_work                  # 指定 EDA 工作目录(可选,缺省 = workspace 根)
 cd repo_top
 soc-itg itg    --top itg_demo_top              # 按 dependence 自底向上集成所有 repo
-soc-itg verdi  --top itg_demo_top              # 聚合 filelist → <eda_dir>/repo_top/verdi/filelist.f
+soc-itg verdi  --top itg_demo_top              # 生成 filelist 并启动 Verdi(--no-run 只生成 filelist)
 soc-itg dc     --top itg_demo_top              # 聚合 filelist → <eda_dir>/repo_top/dc/filelist.f
 ```
 
@@ -67,7 +67,7 @@ demo 产物：`repo_top/generated/rtl/itg_demo_top.v`、`generated/csr/*`、`gen
 | `build [-g] [--fail-on-error]` | 单 repo 一键串联 parse→assemble→check→generate |
 | `filelist` | 写 `generated/filelist/*.f`，并把 filelist 写回 `<repo>_info.yaml` |
 | `set DIR <path>` | 设置 EDA 工作目录（写 `workspace.yaml` 的 `eda_dir`） |
-| `verdi / vcs / dc --top …` | 按 `dependence` 聚合 filelist → `<eda_dir>/<repo>/<task>/filelist.f` |
+| `verdi / vcs / dc --top …` | 按 `dependence` 聚合 filelist → `<eda_dir>/<repo>/<task>/filelist.f`；`verdi` 同时启动 GUI（`--no-run` 关闭） |
 | `flow <syn\|cdc_check\|upf_check\|lint_check\|sdc_check>` | EDA flow（当前 dry-run） |
 | `create --prj P [--sub S] [--init] [--no-git]` | 创建 workspace / 子 repo 脚手架 |
 | `ipgen --top <ip> --regs <xlsx>` | 寄存器 Excel + RTL 端口 → IP-XACT |
