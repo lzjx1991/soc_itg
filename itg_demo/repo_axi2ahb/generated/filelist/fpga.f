@@ -1,1 +1,1 @@
-/home/server/wrk/itg_demo/repo_axi2ahb/rtl/axi2ahb.v
+${workspace_dir}/repo_axi2ahb/rtl/axi2ahb.v

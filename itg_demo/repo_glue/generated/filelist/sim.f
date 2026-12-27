@@ -1,2 +1,2 @@
-+incdir+/home/server/wrk/itg_demo/repo_glue/rtl
-/home/server/wrk/itg_demo/repo_glue/rtl/glue.v
++incdir+${workspace_dir}/repo_glue/rtl
+${workspace_dir}/repo_glue/rtl/glue.v

@@ -1,2 +1,2 @@
-+incdir+/home/server/wrk/itg_demo/repo_axi2ahb/rtl
-/home/server/wrk/itg_demo/repo_axi2ahb/rtl/axi2ahb.v
++incdir+${workspace_dir}/repo_axi2ahb/rtl
+${workspace_dir}/repo_axi2ahb/rtl/axi2ahb.v

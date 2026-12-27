@@ -1,1 +1,1 @@
-/home/server/wrk/itg_demo/repo_gpio/rtl/gpio.v
+${workspace_dir}/repo_gpio/rtl/gpio.v

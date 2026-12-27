@@ -1,1 +1,1 @@
-/home/server/wrk/itg_demo/repo_dma/rtl/dma.v
+${workspace_dir}/repo_dma/rtl/dma.v

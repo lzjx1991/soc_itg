@@ -14,4 +14,4 @@ repos:
 - repo_glue
 - repo_crg
 - repo_top
-eda_dir: /home/server/soc_itg/itg_demo/eda_work
+eda_dir: ${PWD}/eda_work

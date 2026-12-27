@@ -1,2 +1,2 @@
-+incdir+/home/server/wrk/itg_demo/repo_gpio/rtl
-/home/server/wrk/itg_demo/repo_gpio/rtl/gpio.v
++incdir+${workspace_dir}/repo_gpio/rtl
+${workspace_dir}/repo_gpio/rtl/gpio.v

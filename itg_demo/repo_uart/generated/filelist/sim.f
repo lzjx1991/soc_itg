@@ -1,2 +1,2 @@
-+incdir+/home/server/wrk/itg_demo/repo_uart/rtl
-/home/server/wrk/itg_demo/repo_uart/rtl/uart.v
++incdir+${workspace_dir}/repo_uart/rtl
+${workspace_dir}/repo_uart/rtl/uart.v

@@ -561,7 +561,7 @@ def build_context(m, clk_order, rst_order, gen_tb):
     return ctx
 
 
-def generate(input_path, out_dir, gen_tb=True):
+def generate(input_path, out_dir, gen_tb=True, base_dir=None):
     m = parse(input_path)
     errs, warns, clk_order, rst_order = validate(m)
     for w in warns:
@@ -629,7 +629,7 @@ def generate(input_path, out_dir, gen_tb=True):
     manifest = {
         "generator": "crg_gen", "generator_version": __version__,
         "module": m.module, "version": m.version,
-        "input": os.path.abspath(input_path),
+        "input": os.path.relpath(os.path.abspath(input_path), os.path.abspath(base_dir)) if base_dir else os.path.abspath(input_path),
         "input_sha256": _input_digest(input_path),
         "date": datetime.datetime.now().isoformat(timespec="seconds"),
         "outputs": {p: _input_digest(os.path.join(out_dir, p))

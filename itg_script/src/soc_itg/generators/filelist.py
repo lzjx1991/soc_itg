@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import yaml
@@ -51,25 +52,25 @@ def parse_filelist(path, _depth=0):
         token = tokens[i]
         nxt = tokens[i + 1] if i + 1 < len(tokens) else None
         if token == "-y" and nxt is not None:
-            result["lib_dirs"].append(nxt); i += 2; continue
+            result["lib_dirs"].append(os.path.expandvars(nxt)); i += 2; continue
         if token == "-v" and nxt is not None:
-            result["lib_files"].append(nxt); i += 2; continue
+            result["lib_files"].append(os.path.expandvars(nxt)); i += 2; continue
         if token == "-f" and nxt is not None:
-            nested = parse_filelist(base / nxt, _depth + 1)
+            nested = parse_filelist(base / os.path.expandvars(nxt), _depth + 1)
             for k in result:
                 result[k].extend(nested[k])
             i += 2; continue
         if token.startswith("+incdir+"):
-            result["incdirs"].extend(d for d in token[len("+incdir+"):].split("+") if d); i += 1; continue
+            result["incdirs"].extend(os.path.expandvars(d) for d in token[len("+incdir+"):].split("+") if d); i += 1; continue
         if token.startswith("+define+"):
             result["defines"].append(token[len("+define+"):]); i += 1; continue
         if token.startswith("-I") and len(token) > 2:
-            result["incdirs"].append(token[2:]); i += 1; continue
+            result["incdirs"].append(os.path.expandvars(token[2:])); i += 1; continue
         if token.startswith("-D") and len(token) > 2:
             result["defines"].append(token[2:]); i += 1; continue
         if token.startswith("-"):
             i += 1; continue
-        result["files"].append(token); i += 1
+        result["files"].append(os.path.expandvars(token)); i += 1
     return result
 
 
@@ -123,16 +124,17 @@ def generate_filelists(repo, top_name=None):
     files = [path for path, _ in entries]
     outdir = repo.path / "generated" / "filelist"
     outdir.mkdir(parents=True, exist_ok=True)
-    incdirs = sorted({str(Path(p).parent) for p in files})
+    ws_dir = workspace_dir_of(repo.path)
+    rel_files = [_rel(ws_dir, f) for f in files]
+    incdirs = sorted({_rel(ws_dir, Path(f).parent) for f in files})
 
-    sim_lines = [f"+incdir+{d}" for d in incdirs] + files
+    sim_lines = [f"+incdir+{d}" for d in incdirs] + rel_files
     sim_path = outdir / "sim.f"
     syn_path = outdir / "syn.f"
     fpga_path = outdir / "fpga.f"
     sim_path.write_text("\n".join(sim_lines) + "\n", encoding="utf-8")
-    syn_path.write_text("\n".join(files) + "\n", encoding="utf-8")
-    fpga_path.write_text("\n".join(files) + "\n", encoding="utf-8")
-    ws_dir = workspace_dir_of(repo.path)
+    syn_path.write_text("\n".join(rel_files) + "\n", encoding="utf-8")
+    fpga_path.write_text("\n".join(rel_files) + "\n", encoding="utf-8")
     filelists = {"sim": _rel(ws_dir, sim_path), "syn": _rel(ws_dir, syn_path), "fpga": _rel(ws_dir, fpga_path)}
     _update_info(repo, filelists)
     return {"files": files, "incdirs": incdirs, "outdir": outdir, "filelists": filelists}

@@ -37,7 +37,7 @@ def process_crg(repo_root, gen_tb=False):
         model = parse(str(spec))
         module = model.module
         target = out_root / module
-        generate(str(spec), str(target), gen_tb=gen_tb)
+        generate(str(spec), str(target), gen_tb=gen_tb, base_dir=str(repo))
         if (target / "rtl").exists():
             _copy_tree(target / "rtl", rtl_out)
         for sdc in target.glob("*.sdc"):
