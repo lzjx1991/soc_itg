@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="426" viewBox="0 0 650 426">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="100.0" y="27.5" font-size="14" text-anchor="middle" fill="#333">2:1 mux</text>
+<polygon points="50,50 150,100 150,300 50,350" fill="#e8f1fb" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="50.0" cy="275.0" r="3.5" fill="#1f77b4"/>
+<text x="41.0" y="279.0" font-size="12" text-anchor="end" fill="#1f77b4">(0,1.5)</text>
+<circle cx="50.0" cy="125.0" r="3.5" fill="#1f77b4"/>
+<text x="41.0" y="129.0" font-size="12" text-anchor="end" fill="#1f77b4">(0,4.5)</text>
+<circle cx="100.0" cy="75.0" r="3.5" fill="#7f7f7f"/>
+<text x="107.0" y="70.0" font-size="12" fill="#7f7f7f">sel(1,5.5)</text>
+<circle cx="150.0" cy="200" r="3.5" fill="#2ca02c"/>
+<text x="159.0" y="204" font-size="12" text-anchor="start" fill="#2ca02c">(2,3)</text>
+<text x="325.0" y="27.5" font-size="14" text-anchor="middle" fill="#333">4:1 mux</text>
+<polygon points="275,50 375,100 375,300 275,350" fill="#e8f1fb" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="275.0" cy="312.5" r="3.5" fill="#1f77b4"/>
+<text x="266.0" y="316.5" font-size="12" text-anchor="end" fill="#1f77b4">(0,0.75)</text>
+<circle cx="275.0" cy="237.5" r="3.5" fill="#1f77b4"/>
+<text x="266.0" y="241.5" font-size="12" text-anchor="end" fill="#1f77b4">(0,2.25)</text>
+<circle cx="275.0" cy="162.5" r="3.5" fill="#1f77b4"/>
+<text x="266.0" y="166.5" font-size="12" text-anchor="end" fill="#1f77b4">(0,3.75)</text>
+<circle cx="275.0" cy="87.5" r="3.5" fill="#1f77b4"/>
+<text x="266.0" y="91.5" font-size="12" text-anchor="end" fill="#1f77b4">(0,5.25)</text>
+<circle cx="325.0" cy="75.0" r="3.5" fill="#7f7f7f"/>
+<text x="332.0" y="70.0" font-size="12" fill="#7f7f7f">sel(1,5.5)</text>
+<circle cx="375.0" cy="200" r="3.5" fill="#2ca02c"/>
+<text x="384.0" y="204" font-size="12" text-anchor="start" fill="#2ca02c">(2,3)</text>
+<text x="550.0" y="27.5" font-size="14" text-anchor="middle" fill="#333">1:4 mux(镜像)</text>
+<polygon points="600,50 500,100 500,300 600,350" fill="#e8f1fb" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="600.0" cy="312.5" r="3.5" fill="#1f77b4"/>
+<text x="609.0" y="316.5" font-size="12" text-anchor="start" fill="#1f77b4">(2,0.75)</text>
+<circle cx="600.0" cy="237.5" r="3.5" fill="#1f77b4"/>
+<text x="609.0" y="241.5" font-size="12" text-anchor="start" fill="#1f77b4">(2,2.25)</text>
+<circle cx="600.0" cy="162.5" r="3.5" fill="#1f77b4"/>
+<text x="609.0" y="166.5" font-size="12" text-anchor="start" fill="#1f77b4">(2,3.75)</text>
+<circle cx="600.0" cy="87.5" r="3.5" fill="#1f77b4"/>
+<text x="609.0" y="91.5" font-size="12" text-anchor="start" fill="#1f77b4">(2,5.25)</text>
+<circle cx="550.0" cy="75.0" r="3.5" fill="#7f7f7f"/>
+<text x="557.0" y="70.0" font-size="12" fill="#7f7f7f">sel(1,5.5)</text>
+<circle cx="500.0" cy="200" r="3.5" fill="#2ca02c"/>
+<text x="491.0" y="204" font-size="12" text-anchor="end" fill="#2ca02c">(0,3)</text>
+</svg>
