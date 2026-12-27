@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="634" height="802" viewBox="0 0 634 802">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f77b4"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff7f0e"/></marker></defs>
+<text x="52.4" y="245.60000000000002" font-size="12" text-anchor="start" fill="#1f77b4">clk_osc_24m</text>
+<circle cx="94.4" cy="254" r="3.2" fill="#1f77b4"/>
+<line x1="94.4" y1="254" x2="149.0" y2="254" stroke="#1f77b4" stroke-width="1.8"/>
+<polygon points="149,128 233,170 233,338 149,380" fill="#e8f1fb" stroke="#1f77b4" stroke-width="2"/>
+<text x="191.0" y="254.0" font-size="12" text-anchor="middle" fill="#1f77b4">mux</text>
+<text x="191.0" y="102.80000000000007" font-size="12" text-anchor="middle" fill="#1f77b4">clk_cpu</text>
+<line x1="233.0" y1="254" x2="275.0" y2="254" stroke="#1f77b4" stroke-width="1.8"/>
+<rect x="275.0" y="233.0" width="84.0" height="42.0" fill="#fbfbfb" stroke="#2ca02c" stroke-width="2"/>
+<text x="317.0" y="259.0" font-size="13" text-anchor="middle" fill="#222">/2</text>
+<text x="317.0" y="207.80000000000007" font-size="12" text-anchor="middle" fill="#1f77b4">clk_axi</text>
+<line x1="359.0" y1="254" x2="401.0" y2="254" stroke="#1f77b4" stroke-width="1.8"/>
+<rect x="401.0" y="233.0" width="84.0" height="42.0" fill="#fbfbfb" stroke="#2ca02c" stroke-width="2"/>
+<text x="443.0" y="259.0" font-size="13" text-anchor="middle" fill="#222">/4</text>
+<text x="443.0" y="207.80000000000007" font-size="12" text-anchor="middle" fill="#1f77b4">clk_ahb</text>
+<line x1="191.0" y1="380" x2="233.0" y2="464" stroke="#ff7f0e" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="128.0" y="354.8" font-size="12" text-anchor="start" fill="#ff7f0e">(0,2)</text>
+<text x="249.8" y="480.8" font-size="12" text-anchor="start" fill="#ff7f0e">(1,0)</text>
+<circle cx="191.0" cy="380" r="3.2" fill="#ff7f0e"/>
+<rect x="233.0" y="569.0" width="84.0" height="42.0" fill="#fbfbfb" stroke="#ff7f0e" stroke-width="2"/>
+<text x="275.0" y="595.0" font-size="13" text-anchor="middle" fill="#222">ICG</text>
+<line x1="317.0" y1="590" x2="380.0" y2="590" stroke="#1f77b4" stroke-width="1.8"/>
+<circle cx="388.4" cy="590" r="3.2" fill="#1f77b4"/>
+<text x="401.0" y="581.6" font-size="12" text-anchor="start" fill="#1f77b4">clk_peri</text>
+<text x="52.4" y="447.2" font-size="12" text-anchor="start" fill="#888">第 2 行</text>
+<text x="52.4" y="102.80000000000007" font-size="12" text-anchor="start" fill="#888">第 1 行</text>
+<text x="52.4" y="732.8" font-size="12" text-anchor="start" fill="#666">fanout: 父节点留在本行;从父节点底部画 (0,2)->(1,0) 箭头,落到新行起点(1,0)</text>
+</svg>
