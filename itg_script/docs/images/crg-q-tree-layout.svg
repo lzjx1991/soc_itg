@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="26" font-size="13" fill="#1f77b4">A 同图: 时钟行在上, 复位行在下 (中间分隔线)</text>
+<rect x="20" y="40" width="330" height="100" fill="#f4f9ff" stroke="#1f77b4" stroke-dasharray="5,4"/>
+<text x="30" y="58" font-size="11" fill="#1f77b4">clk rows (每行一个时钟)</text>
+<line x1="30" y1="78" x2="330" y2="78" stroke="#9cc3e5"/>
+<text x="36" y="74" font-size="10" fill="#1f77b4">clk 行 1</text>
+<line x1="30" y1="106" x2="330" y2="106" stroke="#9cc3e5"/>
+<text x="36" y="102" font-size="10" fill="#1f77b4">clk 行 2</text>
+<line x1="20" y1="150" x2="350" y2="150" stroke="#bbb" stroke-width="2"/>
+<text x="150" y="166" font-size="10" fill="#888">— 分隔线 —</text>
+<rect x="20" y="176" width="330" height="100" fill="#fff6f6" stroke="#d62728" stroke-dasharray="5,4"/>
+<text x="30" y="194" font-size="11" fill="#d62728">rst rows (每行一个复位)</text>
+<line x1="30" y1="214" x2="330" y2="214" stroke="#e5a3a3"/>
+<text x="36" y="210" font-size="10" fill="#d62728">rst 行 1</text>
+<line x1="30" y1="242" x2="330" y2="242" stroke="#e5a3a3"/>
+<text x="36" y="238" font-size="10" fill="#d62728">rst 行 2</text>
+<text x="400" y="26" font-size="13" fill="#2ca02c">B 两张独立图</text>
+<rect x="400" y="40" width="330" height="100" fill="#fff" stroke="#1f77b4" stroke-width="2"/>
+<text x="410" y="58" font-size="12" fill="#1f77b4">clk_tree.svg</text>
+<line x1="410" y1="80" x2="700" y2="80" stroke="#1f77b4" opacity="0.4"/>
+<line x1="410" y1="108" x2="700" y2="108" stroke="#1f77b4" opacity="0.4"/>
+<rect x="400" y="155" width="330" height="100" fill="#fff" stroke="#d62728" stroke-width="2"/>
+<text x="410" y="173" font-size="12" fill="#d62728">rst_tree.svg</text>
+<line x1="410" y1="195" x2="700" y2="195" stroke="#d62728" opacity="0.4"/>
+<line x1="410" y1="223" x2="700" y2="223" stroke="#d62728" opacity="0.4"/>
+</svg>
