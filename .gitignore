@@ -23,8 +23,19 @@ htmlcov/
 *.swp
 .DS_Store
 
-# ---- 生成产物（禁止手改，由工具生成）----
-# 生成物与源分开管理；具体路径待实现时确定
-generated/
+# ---- 生成产物 ----
+# generated/ 是交付物(提交);build/ 中间产物(不提交)
 /out/
 *.log
+
+# ---- demo 运行产物 ----
+itg_demo/eda_work/
+itg_demo/temp/
+itg_demo/filelist/
+simv
+simv.daidir/
+csrc/
+*.daidir/
+novas.conf
+novas.rc
+verdiLog/

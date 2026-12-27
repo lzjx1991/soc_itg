@@ -1,0 +1,6 @@
+name: repo_ahb_sram
+vlnv: itg.demo:mem:ahb_sram:1.0.0
+filelist:
+  sim: ${workspace_dir}/repo_ahb_sram/generated/filelist/sim.f
+  syn: ${workspace_dir}/repo_ahb_sram/generated/filelist/syn.f
+  fpga: ${workspace_dir}/repo_ahb_sram/generated/filelist/fpga.f

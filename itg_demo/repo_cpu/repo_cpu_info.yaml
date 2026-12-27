@@ -1,0 +1,6 @@
+name: repo_cpu
+vlnv: itg.demo:cpu:cpu:1.0.0
+filelist:
+  sim: ${workspace_dir}/repo_cpu/generated/filelist/sim.f
+  syn: ${workspace_dir}/repo_cpu/generated/filelist/syn.f
+  fpga: ${workspace_dir}/repo_cpu/generated/filelist/fpga.f

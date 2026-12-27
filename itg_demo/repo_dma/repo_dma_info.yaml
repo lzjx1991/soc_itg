@@ -1,0 +1,6 @@
+name: repo_dma
+vlnv: itg.demo:periph:dma:1.0.0
+filelist:
+  sim: ${workspace_dir}/repo_dma/generated/filelist/sim.f
+  syn: ${workspace_dir}/repo_dma/generated/filelist/syn.f
+  fpga: ${workspace_dir}/repo_dma/generated/filelist/fpga.f

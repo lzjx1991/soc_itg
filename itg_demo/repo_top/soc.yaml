@@ -1,0 +1,44 @@
+design:
+  name: itg_demo_top
+  dependence:
+    - repo_cpu
+    - repo_axi_ic
+    - repo_axi2ahb
+    - repo_ahb_sram
+    - repo_axi2apb
+    - repo_uart
+    - repo_gpio
+    - repo_dma
+    - repo_stream_sink
+    - repo_glue
+    - repo_crg
+  instances:
+    - { name: cpu0, vlnv: itg.demo:cpu:cpu:1.0.0, integrate: false }
+    - { name: axi_ic, vlnv: itg.demo:bus:axi_ic:1.0.0, integrate: false }
+    - { name: axi2ahb, vlnv: itg.demo:bus:axi2ahb:1.0.0, integrate: false }
+    - { name: ahb_sram, vlnv: itg.demo:mem:ahb_sram:1.0.0, integrate: false }
+    - { name: axi2apb, vlnv: itg.demo:bus:axi2apb:1.0.0, integrate: false }
+    - { name: uart0, vlnv: itg.demo:periph:uart:1.0.0, integrate: false }
+    - { name: gpio0, vlnv: itg.demo:periph:gpio:1.0.0, integrate: false }
+    - { name: dma0, vlnv: itg.demo:periph:dma:1.0.0, integrate: false }
+    - { name: stream_sink0, vlnv: itg.demo:periph:stream_sink:1.0.0, integrate: false }
+    - { name: glue0, vlnv: itg.demo:glue:glue:1.0.0, integrate: false }
+    - { name: crg0, vlnv: itg.demo:crg:crg_top:1.0.0, integrate: false }
+  connections:
+    - cpu0.m_axi = axi_ic.s_axi
+    - axi_ic.m_axi0 = axi2ahb.s_axi
+    - axi2ahb.m_ahb = ahb_sram.s_ahb
+    - axi_ic.m_axi1 = axi2apb.s_axi
+    - axi2apb.m_apb0 = uart0.s_apb
+    - axi2apb.m_apb1 = gpio0.s_apb
+    - axi_ic.m_axi2 = dma0.s_axi
+    - dma0.m_axis = stream_sink0.s_axis
+    - glue0.i = cpu0.ctrl_out
+    - uart0.ctrl_in = glue0.o
+    - cpu0.dbg = none
+    - cpu0.test_en = 1'b0
+    - { driver: crg0.clk_core, loads: [cpu0.m_axi_aclk, axi_ic.s_axi_aclk, axi_ic.m_axi0_aclk, axi_ic.m_axi1_aclk, axi_ic.m_axi2_aclk, axi2ahb.s_axi_aclk, axi2ahb.m_ahb_hclk, ahb_sram.s_ahb_hclk, axi2apb.s_axi_aclk, axi2apb.m_apb0_pclk, axi2apb.m_apb1_pclk, uart0.s_apb_pclk, gpio0.s_apb_pclk, dma0.s_axi_aclk, dma0.m_axis_aclk, stream_sink0.s_axis_aclk] }
+    - { driver: crg0.rst_sync, loads: [cpu0.m_axi_aresetn, axi_ic.s_axi_aresetn, axi_ic.m_axi0_aresetn, axi_ic.m_axi1_aresetn, axi_ic.m_axi2_aresetn, axi2ahb.s_axi_aresetn, axi2ahb.m_ahb_hresetn, ahb_sram.s_ahb_hresetn, axi2apb.s_axi_aresetn, axi2apb.m_apb0_presetn, axi2apb.m_apb1_presetn, uart0.s_apb_presetn, gpio0.s_apb_presetn, dma0.s_axi_aresetn, dma0.m_axis_aresetn, stream_sink0.s_axis_aresetn] }
+  address_map:
+    - { region: uart0, base: 0x10000000, size: 0x1000 }
+    - { region: gpio0, base: 0x10001000, size: 0x1000 }

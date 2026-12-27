@@ -1,0 +1,20 @@
+#ifndef DEMO_SOC_CSR_H
+#define DEMO_SOC_CSR_H
+
+#define UART0_CTRL_OFFSET 0x0u
+#define UART0_CTRL_EN_MSK 0x1u
+#define UART0_CTRL_EN_POS 0u
+#define UART0_CTRL_BAUD_MSK 0xff00u
+#define UART0_CTRL_BAUD_POS 8u
+
+#define UART0_DATA_OFFSET 0x4u
+#define UART0_DATA_RX_MSK 0xffu
+#define UART0_DATA_RX_POS 0u
+
+#define UART0_INT_OFFSET 0x8u
+#define UART0_INT_IRQ_MSK 0x1u
+#define UART0_INT_IRQ_POS 0u
+#define UART0_INT_CNT_MSK 0xf0u
+#define UART0_INT_CNT_POS 4u
+
+#endif

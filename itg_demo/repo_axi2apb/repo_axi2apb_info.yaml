@@ -1,0 +1,6 @@
+name: repo_axi2apb
+vlnv: itg.demo:bus:axi2apb:1.0.0
+filelist:
+  sim: ${workspace_dir}/repo_axi2apb/generated/filelist/sim.f
+  syn: ${workspace_dir}/repo_axi2apb/generated/filelist/syn.f
+  fpga: ${workspace_dir}/repo_axi2apb/generated/filelist/fpga.f

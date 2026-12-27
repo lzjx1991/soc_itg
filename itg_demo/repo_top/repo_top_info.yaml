@@ -1,0 +1,6 @@
+name: repo_top
+vlnv: itg.demo:top:itg_demo_top:1.0.0
+filelist:
+  sim: ${workspace_dir}/repo_top/generated/filelist/sim.f
+  syn: ${workspace_dir}/repo_top/generated/filelist/syn.f
+  fpga: ${workspace_dir}/repo_top/generated/filelist/fpga.f

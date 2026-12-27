@@ -1,0 +1,4 @@
+ADDR,REG,FIELD,MSB,LSB,ACCESS,RESET,DESC
+0x00000000,clk_core_cfg,ratio,4,1,RW,2,auto: divider ratio for clk_core
+0x00000000,clk_core_cfg,en,0,0,RW,0,auto: gate enable for clk_core
+0x00000004,rst_ctrl,rst_sync,0,0,RW,0,auto: sw reset for rst_sync

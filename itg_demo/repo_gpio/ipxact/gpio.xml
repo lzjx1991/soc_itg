@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<spirit:component xmlns:spirit="http://www.spiritconsortium.org/XMLSchema/SPIRIT/1685-2009">
+  <spirit:vendor>itg.demo</spirit:vendor>
+  <spirit:library>periph</spirit:library>
+  <spirit:name>gpio</spirit:name>
+  <spirit:version>1.0.0</spirit:version>
+  <spirit:model><spirit:ports>
+    <spirit:port><spirit:name>s_apb_paddr</spirit:name><spirit:direction>in</spirit:direction><spirit:vector><spirit:left>31</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>s_apb_pselx</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_apb_penable</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_apb_pwrite</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_apb_pwdata</spirit:name><spirit:direction>in</spirit:direction><spirit:vector><spirit:left>31</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>s_apb_prdata</spirit:name><spirit:direction>out</spirit:direction><spirit:vector><spirit:left>31</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>s_apb_pready</spirit:name><spirit:direction>out</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_apb_pslverr</spirit:name><spirit:direction>out</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_apb_pclk</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_apb_presetn</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>gpio_out</spirit:name><spirit:direction>out</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>gpio_in</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+  </spirit:ports></spirit:model>
+  <spirit:busInterfaces>
+    <spirit:busInterface>
+      <spirit:name>s_apb</spirit:name>
+      <spirit:busType spirit:name="APB"/>
+      <spirit:slave/>
+      <spirit:portMaps>
+        <spirit:portMap><spirit:logicalPort><spirit:name>PADDR</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_apb_paddr</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>PSELx</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_apb_pselx</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>PENABLE</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_apb_penable</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>PWRITE</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_apb_pwrite</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>PWDATA</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_apb_pwdata</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>PRDATA</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_apb_prdata</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>PREADY</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_apb_pready</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>PSLVERR</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_apb_pslverr</spirit:name></spirit:physicalPort></spirit:portMap>
+      </spirit:portMaps>
+    </spirit:busInterface>
+  </spirit:busInterfaces>
+  <spirit:fileSets>
+    <spirit:fileSet><spirit:name>rtl</spirit:name>
+      <spirit:file><spirit:name>rtl/gpio.v</spirit:name><spirit:fileType>verilogSource</spirit:fileType></spirit:file>
+    </spirit:fileSet>
+  </spirit:fileSets>
+</spirit:component>

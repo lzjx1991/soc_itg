@@ -1,0 +1,6 @@
+name: repo_glue
+vlnv: itg.demo:glue:glue:1.0.0
+filelist:
+  sim: ${workspace_dir}/repo_glue/generated/filelist/sim.f
+  syn: ${workspace_dir}/repo_glue/generated/filelist/syn.f
+  fpga: ${workspace_dir}/repo_glue/generated/filelist/fpga.f

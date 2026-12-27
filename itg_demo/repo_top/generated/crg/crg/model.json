@@ -1,0 +1,415 @@
+{
+  "module": "crg",
+  "MODULE": "CRG",
+  "version": "1.0",
+  "apb_addr_w": 12,
+  "clk_inputs": [
+    {
+      "name": "clk",
+      "freq": 100.0,
+      "desc": "ref clock",
+      "half": 5.0
+    }
+  ],
+  "rst_inputs": [
+    {
+      "name": "rst_n",
+      "desc": "ext reset"
+    }
+  ],
+  "ena_inputs": [],
+  "clocks": [
+    {
+      "name": "clk_core",
+      "type": "divider",
+      "desc": "core clock",
+      "parent": "clk",
+      "parent2": null,
+      "parent_wire": "clk",
+      "parent2_wire": "",
+      "ratio": 2,
+      "ratio_max": 8,
+      "ratio_w": 4,
+      "sw_ratio": true,
+      "ratio_fq": "clk_core_cfg.ratio",
+      "ratio_conn": "clk_core_cfg_ratio",
+      "gate": true,
+      "sw_gate": true,
+      "hw_en": "",
+      "en_expr": "clk_core_cfg_en",
+      "en_wire": "clk_core_cfg_en",
+      "sel_wire": "",
+      "en_fq": "clk_core_cfg.en",
+      "sel_fq": "",
+      "pre_wire": "clk_core_pre_w",
+      "rst_wire": "rst_n",
+      "rst": "rst_n",
+      "exported": true,
+      "mcp_n": 0,
+      "conn": true
+    }
+  ],
+  "resets": [
+    {
+      "name": "rst_sync",
+      "type": "sync",
+      "desc": "core reset",
+      "parent": "rst_n",
+      "hw_src": "",
+      "parent_wire": "rst_n",
+      "clk_wire": "clk_core",
+      "clk": "clk_core",
+      "sw": true,
+      "sw_wire": "rst_ctrl_rst_sync",
+      "sw_fq": "rst_ctrl.rst_sync",
+      "mcp": 0,
+      "in_expr": "(rst_n) & ~rst_ctrl_rst_sync",
+      "inst": "u_rst_rst_sync",
+      "exported": true,
+      "conn": true
+    }
+  ],
+  "regs": [
+    {
+      "name": "clk_core_cfg",
+      "NAME": "CLK_CORE_CFG",
+      "addr_hex": "32'h00000000",
+      "addr": 0,
+      "addr_c": "0x00000000u",
+      "waddr": 0,
+      "fields": [
+        {
+          "name": "ratio",
+          "msb": 4,
+          "lsb": 1,
+          "width": 4,
+          "wire": "clk_core_cfg_ratio",
+          "access": "RW",
+          "reset": 2,
+          "mask_hex": "32'h0000001e",
+          "shift": 1,
+          "mask_c": "0x0000001eu",
+          "desc": "auto: divider ratio for clk_core"
+        },
+        {
+          "name": "en",
+          "msb": 0,
+          "lsb": 0,
+          "width": 1,
+          "wire": "clk_core_cfg_en",
+          "access": "RW",
+          "reset": 0,
+          "mask_hex": "32'h00000001",
+          "shift": 0,
+          "mask_c": "0x00000001u",
+          "desc": "auto: gate enable for clk_core"
+        }
+      ],
+      "has_q": true,
+      "q_reset_hex": "32'h00000004",
+      "rw_mask_hex": "32'h0000001f",
+      "ro_const_hex": "32'h00000000"
+    },
+    {
+      "name": "rst_ctrl",
+      "NAME": "RST_CTRL",
+      "addr_hex": "32'h00000004",
+      "addr": 4,
+      "addr_c": "0x00000004u",
+      "waddr": 1,
+      "fields": [
+        {
+          "name": "rst_sync",
+          "msb": 0,
+          "lsb": 0,
+          "width": 1,
+          "wire": "rst_ctrl_rst_sync",
+          "access": "RW",
+          "reset": 0,
+          "mask_hex": "32'h00000001",
+          "shift": 0,
+          "mask_c": "0x00000001u",
+          "desc": "auto: sw reset for rst_sync"
+        }
+      ],
+      "has_q": true,
+      "q_reset_hex": "32'h00000000",
+      "rw_mask_hex": "32'h00000001",
+      "ro_const_hex": "32'h00000000"
+    }
+  ],
+  "exported_clocks": [
+    {
+      "name": "clk_core",
+      "type": "divider",
+      "desc": "core clock",
+      "parent": "clk",
+      "parent2": null,
+      "parent_wire": "clk",
+      "parent2_wire": "",
+      "ratio": 2,
+      "ratio_max": 8,
+      "ratio_w": 4,
+      "sw_ratio": true,
+      "ratio_fq": "clk_core_cfg.ratio",
+      "ratio_conn": "clk_core_cfg_ratio",
+      "gate": true,
+      "sw_gate": true,
+      "hw_en": "",
+      "en_expr": "clk_core_cfg_en",
+      "en_wire": "clk_core_cfg_en",
+      "sel_wire": "",
+      "en_fq": "clk_core_cfg.en",
+      "sel_fq": "",
+      "pre_wire": "clk_core_pre_w",
+      "rst_wire": "rst_n",
+      "rst": "rst_n",
+      "exported": true,
+      "mcp_n": 0,
+      "conn": true
+    }
+  ],
+  "internal_clocks": [],
+  "exported_resets": [
+    {
+      "name": "rst_sync",
+      "type": "sync",
+      "desc": "core reset",
+      "parent": "rst_n",
+      "hw_src": "",
+      "parent_wire": "rst_n",
+      "clk_wire": "clk_core",
+      "clk": "clk_core",
+      "sw": true,
+      "sw_wire": "rst_ctrl_rst_sync",
+      "sw_fq": "rst_ctrl.rst_sync",
+      "mcp": 0,
+      "in_expr": "(rst_n) & ~rst_ctrl_rst_sync",
+      "inst": "u_rst_rst_sync",
+      "exported": true,
+      "conn": true
+    }
+  ],
+  "internal_resets": [],
+  "free_clk_out": [],
+  "has_free_clks": false,
+  "mcp_en_wires": [],
+  "free_clk_wires": [],
+  "has_mcp": false,
+  "rw_fields": [
+    {
+      "wire": "clk_core_cfg_en",
+      "reg": "clk_core_cfg",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1,
+      "fq": "clk_core_cfg.en"
+    },
+    {
+      "wire": "clk_core_cfg_ratio",
+      "reg": "clk_core_cfg",
+      "msb": 4,
+      "lsb": 1,
+      "width": 4,
+      "fq": "clk_core_cfg.ratio"
+    },
+    {
+      "wire": "rst_ctrl_rst_sync",
+      "reg": "rst_ctrl",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1,
+      "fq": "rst_ctrl.rst_sync"
+    }
+  ],
+  "ct": {
+    "clks_in": [
+      "clk"
+    ],
+    "enas_in": [],
+    "rsts_in": [
+      "rst_n"
+    ],
+    "sw_in": [
+      {
+        "name": "clk_core_cfg_en",
+        "width": 1
+      },
+      {
+        "name": "clk_core_cfg_ratio",
+        "width": 4
+      }
+    ],
+    "has_mcp": false,
+    "mcp_en_in": []
+  },
+  "rt": {
+    "rsts_in": [
+      "rst_n"
+    ],
+    "sw_in": [
+      {
+        "name": "rst_ctrl_rst_sync",
+        "width": 1
+      }
+    ],
+    "clks_in": [
+      "clk_core"
+    ],
+    "mcp_domains": [],
+    "mcp_en_out": []
+  },
+  "reset_pairs": [],
+  "sva_conns": [],
+  "sva_rst": [],
+  "sdc": {
+    "clocks": [
+      {
+        "name": "clk_core",
+        "source": "[get_ports clk]",
+        "div": 2,
+        "port": "clk_core",
+        "add": false,
+        "target": "[get_ports clk_core]",
+        "sw_ratio": true,
+        "ratio": 2,
+        "ratio_max": 8
+      }
+    ],
+    "excl": [],
+    "input_periods": [
+      {
+        "name": "clk",
+        "period": "10.000"
+      }
+    ],
+    "async_group": false,
+    "false_path_ports": [
+      "rst_n"
+    ],
+    "mcp_rsts": []
+  },
+  "tb": {
+    "window_ns": 20000,
+    "tol": 8,
+    "pclk_half": 10,
+    "settle_ns": 2000,
+    "phases": [
+      {
+        "name": "p1_reset_defaults",
+        "desc": "CSR reset defaults, HW enables on",
+        "kind": "normal",
+        "writes": [],
+        "ena": [],
+        "ena_post": [],
+        "expects": [
+          {
+            "name": "clk_core",
+            "count": 0
+          }
+        ],
+        "sw_resets": []
+      },
+      {
+        "name": "p2_enable",
+        "desc": "all SW gate enables on",
+        "kind": "normal",
+        "writes": [
+          {
+            "addr": "32'h00000000",
+            "reg": "clk_core_cfg",
+            "value": "32'h00000005"
+          }
+        ],
+        "ena": [],
+        "ena_post": [],
+        "expects": [
+          {
+            "name": "clk_core",
+            "count": 1000
+          }
+        ],
+        "sw_resets": []
+      },
+      {
+        "name": "p5_sw_reset",
+        "desc": "SW reset assert then de-assert all domains",
+        "kind": "sw_rst",
+        "writes": [
+          {
+            "addr": "32'h00000004",
+            "reg": "rst_ctrl",
+            "value": "32'h00000001"
+          }
+        ],
+        "ena": [],
+        "ena_post": [],
+        "expects": [
+          {
+            "name": "clk_core",
+            "count": 0
+          }
+        ],
+        "sw_resets": [
+          "rst_sync"
+        ]
+      },
+      {
+        "name": "p6a_ratio_test",
+        "desc": "write test ratios into SW dividers",
+        "kind": "normal",
+        "writes": [
+          {
+            "addr": "32'h00000000",
+            "reg": "clk_core_cfg",
+            "value": "32'h00000009"
+          }
+        ],
+        "ena": [],
+        "ena_post": [],
+        "expects": [
+          {
+            "name": "clk_core",
+            "count": 500
+          }
+        ],
+        "sw_resets": []
+      },
+      {
+        "name": "p6b_ratio_default",
+        "desc": "restore default divider ratios",
+        "kind": "normal",
+        "writes": [
+          {
+            "addr": "32'h00000000",
+            "reg": "clk_core_cfg",
+            "value": "32'h00000005"
+          }
+        ],
+        "ena": [],
+        "ena_post": [],
+        "expects": [
+          {
+            "name": "clk_core",
+            "count": 1000
+          }
+        ],
+        "sw_resets": []
+      }
+    ],
+    "readbacks": [
+      {
+        "reg": "clk_core_cfg",
+        "addr": "32'h00000000",
+        "expect": "32'h00000005",
+        "access": "RW"
+      },
+      {
+        "reg": "rst_ctrl",
+        "addr": "32'h00000004",
+        "expect": "32'h00000000",
+        "access": "RW"
+      }
+    ]
+  }
+}

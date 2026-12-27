@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<spirit:component xmlns:spirit="http://www.spiritconsortium.org/XMLSchema/SPIRIT/1685-2009">
+  <spirit:vendor>itg.demo</spirit:vendor>
+  <spirit:library>periph</spirit:library>
+  <spirit:name>stream_sink</spirit:name>
+  <spirit:version>1.0.0</spirit:version>
+  <spirit:model><spirit:ports>
+    <spirit:port><spirit:name>s_axis_tdata</spirit:name><spirit:direction>in</spirit:direction><spirit:vector><spirit:left>63</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>s_axis_tvalid</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_axis_tlast</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_axis_tkeep</spirit:name><spirit:direction>in</spirit:direction><spirit:vector><spirit:left>7</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>s_axis_tstrb</spirit:name><spirit:direction>in</spirit:direction><spirit:vector><spirit:left>7</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>s_axis_tready</spirit:name><spirit:direction>out</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_axis_aclk</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_axis_aresetn</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+  </spirit:ports></spirit:model>
+  <spirit:busInterfaces>
+    <spirit:busInterface>
+      <spirit:name>s_axis</spirit:name>
+      <spirit:busType spirit:name="AXIS"/>
+      <spirit:slave/>
+      <spirit:portMaps>
+        <spirit:portMap><spirit:logicalPort><spirit:name>TDATA</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_axis_tdata</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>TVALID</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_axis_tvalid</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>TLAST</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_axis_tlast</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>TKEEP</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_axis_tkeep</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>TSTRB</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_axis_tstrb</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>TREADY</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_axis_tready</spirit:name></spirit:physicalPort></spirit:portMap>
+      </spirit:portMaps>
+    </spirit:busInterface>
+  </spirit:busInterfaces>
+  <spirit:fileSets>
+    <spirit:fileSet><spirit:name>rtl</spirit:name>
+      <spirit:file><spirit:name>rtl/stream_sink.v</spirit:name><spirit:fileType>verilogSource</spirit:fileType></spirit:file>
+    </spirit:fileSet>
+  </spirit:fileSets>
+</spirit:component>

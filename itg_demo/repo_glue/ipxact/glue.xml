@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<spirit:component xmlns:spirit="http://www.spiritconsortium.org/XMLSchema/SPIRIT/1685-2009">
+  <spirit:vendor>itg.demo</spirit:vendor>
+  <spirit:library>glue</spirit:library>
+  <spirit:name>glue</spirit:name>
+  <spirit:version>1.0.0</spirit:version>
+  <spirit:model><spirit:ports>
+    <spirit:port><spirit:name>i</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>o</spirit:name><spirit:direction>out</spirit:direction></spirit:port>
+  </spirit:ports></spirit:model>
+  <spirit:fileSets>
+    <spirit:fileSet><spirit:name>rtl</spirit:name>
+      <spirit:file><spirit:name>rtl/glue.v</spirit:name><spirit:fileType>verilogSource</spirit:fileType></spirit:file>
+    </spirit:fileSet>
+  </spirit:fileSets>
+</spirit:component>

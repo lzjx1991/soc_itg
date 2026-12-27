@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<spirit:component xmlns:spirit="http://www.spiritconsortium.org/XMLSchema/SPIRIT/1685-2009">
+  <spirit:vendor>itg.demo</spirit:vendor>
+  <spirit:library>crg</spirit:library>
+  <spirit:name>crg_top</spirit:name>
+  <spirit:version>1.0.0</spirit:version>
+  <spirit:model><spirit:ports>
+    <spirit:port><spirit:name>clk</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>rst_n</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>pclk</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>preset_n</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>psel</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>penable</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>pwrite</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>paddr</spirit:name><spirit:direction>in</spirit:direction><spirit:vector><spirit:left>11</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>pwdata</spirit:name><spirit:direction>in</spirit:direction><spirit:vector><spirit:left>31</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>prdata</spirit:name><spirit:direction>out</spirit:direction><spirit:vector><spirit:left>31</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>pready</spirit:name><spirit:direction>out</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>clk_core</spirit:name><spirit:direction>out</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>rst_sync</spirit:name><spirit:direction>out</spirit:direction></spirit:port>
+  </spirit:ports></spirit:model>
+</spirit:component>

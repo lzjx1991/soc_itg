@@ -1,0 +1,25 @@
+{
+  "generator": "crg_gen",
+  "generator_version": "0.2.0",
+  "module": "crg",
+  "version": "1.0",
+  "input": "/home/server/soc_itg/itg_demo/repo_top/crg/crg.xlsx",
+  "input_sha256": "7b3705e7c052a926fa7015d27add82f66fef0a5004c94e35cca1d96fc8c26380",
+  "date": "2026-12-27T09:35:57",
+  "outputs": {
+    "rtl/crg_clk_tree.sv": "22929559f70fcce008a112933b3ae54fd488a83221fad8f15f8b9e42b4528e9e",
+    "rtl/crg_rst_tree.sv": "3419a1fd4a604c496bd8a7b40a8f0379f6df8b11e4ca63c65c600ada02b327b2",
+    "rtl/crg_regs.sv": "08c221ea79da44ef7c5873d84643dbf42a66c52fbd3926b0642ecef393898a52",
+    "rtl/crg_top.sv": "4cec605968597b98cf4aeae57c3f3cbe764aaa37d5d0804ad9eef87e9155eba9",
+    "rtl/crg_reg_pkg.sv": "0aa76131a2055df2a469456c269f17136f3d4ce28781a683578b50beb2d563f1",
+    "rtl/include/crg_regs.svh": "cb8e5f621e23fc830439ad739646a30c9e00f183c293cf67cbae1f6f81f0615e",
+    "sw/crg_regs.h": "e4df2fe7129e894b4ff8ce24d017b3be0f3397700e749cb0238c3beab66b1787",
+    "rtl/crg_sva.sv": "9be675f6f3837a0d34c2b3939565bc46434be9d2f07be2c7cdf1fdde4be8d5cc",
+    "crg.sdc": "eacc99337b305bc2e7d82c4553a83ea4f57334d0314c058c621d221ef3993ceb",
+    "doc/crg_regmap.md": "3221e29d69c1954428107245aa2e9b2dc76a79a1dcb81d05242e89db0c87629a",
+    "doc/crg_regmap.csv": "bacceff47ef5ddbee59e9bec8e3f0d477365ec50715bb08986b59f5faf8d3d72",
+    "filelist.f": "fc9cadd21bd8ffee4533ddb14ae4008977aabe1b6856d50d6edaaba0ba47c25a",
+    "README.md": "de82587995438bbe1edf858a4ca06b8941d5c1eed0638c7078585ed31b3f9165",
+    "model.json": "d5e72f9f9ac81a926382e9b81b910e8af34fb7eb7c9aca92588870328325ca3f"
+  }
+}

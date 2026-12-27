@@ -1,0 +1,6 @@
+name: repo_crg
+vlnv: itg.demo:crg:crg_top:1.0.0
+filelist:
+  sim: ${workspace_dir}/repo_crg/generated/filelist/sim.f
+  syn: ${workspace_dir}/repo_crg/generated/filelist/syn.f
+  fpga: ${workspace_dir}/repo_crg/generated/filelist/fpga.f

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<spirit:component xmlns:spirit="http://www.spiritconsortium.org/XMLSchema/SPIRIT/1685-2009">
+  <spirit:vendor>itg.demo</spirit:vendor>
+  <spirit:library>mem</spirit:library>
+  <spirit:name>ahb_sram</spirit:name>
+  <spirit:version>1.0.0</spirit:version>
+  <spirit:model><spirit:ports>
+    <spirit:port><spirit:name>s_ahb_haddr</spirit:name><spirit:direction>in</spirit:direction><spirit:vector><spirit:left>31</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>s_ahb_htrans</spirit:name><spirit:direction>in</spirit:direction><spirit:vector><spirit:left>1</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>s_ahb_hwrite</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_ahb_hsize</spirit:name><spirit:direction>in</spirit:direction><spirit:vector><spirit:left>2</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>s_ahb_hburst</spirit:name><spirit:direction>in</spirit:direction><spirit:vector><spirit:left>2</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>s_ahb_hwdata</spirit:name><spirit:direction>in</spirit:direction><spirit:vector><spirit:left>31</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>s_ahb_hsel</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_ahb_hrdata</spirit:name><spirit:direction>out</spirit:direction><spirit:vector><spirit:left>31</spirit:left><spirit:right>0</spirit:right></spirit:vector></spirit:port>
+    <spirit:port><spirit:name>s_ahb_hready</spirit:name><spirit:direction>out</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_ahb_hresp</spirit:name><spirit:direction>out</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_ahb_hclk</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+    <spirit:port><spirit:name>s_ahb_hresetn</spirit:name><spirit:direction>in</spirit:direction></spirit:port>
+  </spirit:ports></spirit:model>
+  <spirit:busInterfaces>
+    <spirit:busInterface>
+      <spirit:name>s_ahb</spirit:name>
+      <spirit:busType spirit:name="AHB"/>
+      <spirit:slave/>
+      <spirit:portMaps>
+        <spirit:portMap><spirit:logicalPort><spirit:name>HADDR</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_ahb_haddr</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>HTRANS</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_ahb_htrans</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>HWRITE</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_ahb_hwrite</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>HSIZE</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_ahb_hsize</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>HBURST</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_ahb_hburst</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>HWDATA</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_ahb_hwdata</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>HSEL</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_ahb_hsel</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>HRDATA</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_ahb_hrdata</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>HREADY</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_ahb_hready</spirit:name></spirit:physicalPort></spirit:portMap>
+        <spirit:portMap><spirit:logicalPort><spirit:name>HRESP</spirit:name></spirit:logicalPort><spirit:physicalPort><spirit:name>s_ahb_hresp</spirit:name></spirit:physicalPort></spirit:portMap>
+      </spirit:portMaps>
+    </spirit:busInterface>
+  </spirit:busInterfaces>
+  <spirit:fileSets>
+    <spirit:fileSet><spirit:name>rtl</spirit:name>
+      <spirit:file><spirit:name>rtl/ahb_sram.v</spirit:name><spirit:fileType>verilogSource</spirit:fileType></spirit:file>
+    </spirit:fileSet>
+  </spirit:fileSets>
+</spirit:component>
