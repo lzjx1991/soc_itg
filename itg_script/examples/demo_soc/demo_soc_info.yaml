@@ -1,0 +1,4 @@
+filelist:
+  sim: ${workspace_dir}/generated/filelist/sim.f
+  syn: ${workspace_dir}/generated/filelist/syn.f
+  fpga: ${workspace_dir}/generated/filelist/fpga.f

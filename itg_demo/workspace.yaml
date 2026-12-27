@@ -2,16 +2,16 @@ name: itg_demo
 workspace_dir: ${PWD}
 default_top: repo_top
 repos:
-- repo_cpu
-- repo_axi_ic
-- repo_axi2ahb
-- repo_ahb_sram
-- repo_axi2apb
-- repo_uart
-- repo_gpio
-- repo_dma
-- repo_stream_sink
-- repo_glue
-- repo_crg
-- repo_top
+  - repo_cpu
+  - repo_axi_ic
+  - repo_axi2ahb
+  - repo_ahb_sram
+  - repo_axi2apb
+  - repo_uart
+  - repo_gpio
+  - repo_dma
+  - repo_stream_sink
+  - repo_glue
+  - repo_crg
+  - repo_top
 eda_dir: ${PWD}/eda_work

@@ -4,8 +4,8 @@
   "module": "crg",
   "version": "1.0",
   "input": "crg/crg.xlsx",
-  "input_sha256": "7b3705e7c052a926fa7015d27add82f66fef0a5004c94e35cca1d96fc8c26380",
-  "date": "2026-12-27T09:38:29",
+  "input_sha256": "675ff6d8881f802c07a06236db5c95b2f4471b0de3be7746da9167c229d6cd2d",
+  "date": "2026-12-27T09:42:41",
   "outputs": {
     "rtl/crg_clk_tree.sv": "22929559f70fcce008a112933b3ae54fd488a83221fad8f15f8b9e42b4528e9e",
     "rtl/crg_rst_tree.sv": "3419a1fd4a604c496bd8a7b40a8f0379f6df8b11e4ca63c65c600ada02b327b2",

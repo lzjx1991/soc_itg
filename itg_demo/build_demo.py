@@ -10,6 +10,26 @@ from soc_itg.ipxact.writer import write_component_file
 
 VLOG = {"in": "input", "out": "output", "inout": "inout"}
 
+PAD_CELLS = """`timescale 1ns/1ps
+
+module pad_wrapper #(parameter CFG_W = 8) (
+  inout  wire pad,
+  input  wire data_i,
+  output wire data_o,
+  input  wire oe,
+  input  wire ie,
+  input  wire [CFG_W-1:0] cfg
+);
+  assign pad = oe ? data_i : 1'bz;
+  assign data_o = ie ? pad : 1'b0;
+endmodule
+
+module ana_pad_wrapper (
+  inout wire pad
+);
+endmodule
+"""
+
 BUS = {
     "AXI": {"clk": "ACLK", "rst": "ARESETn",
             "m": [("AWADDR", 32), ("AWLEN", 8), ("AWSIZE", 3), ("AWBURST", 2), ("AWVALID", 1),
@@ -69,7 +89,6 @@ def build_ip(repo_name, lib, name, interfaces, extra=()):
 def build_crg_component():
     vlnv = "itg.demo:crg:crg_top:1.0.0"
     repo = ROOT / "repo_crg"
-    (repo / "rtl").mkdir(parents=True, exist_ok=True)
     (repo / "ipxact").mkdir(parents=True, exist_ok=True)
     ports = [Port(name="clk", direction="in", width=1), Port(name="rst_n", direction="in", width=1),
              Port(name="pclk", direction="in", width=1), Port(name="preset_n", direction="in", width=1),
@@ -81,7 +100,6 @@ def build_crg_component():
     comp = Component(vlnv=vlnv, ports=ports)
     (repo / "repo_crg_info.yaml").write_text(f"name: repo_crg\nvlnv: {vlnv}\n", encoding="utf-8")
     write_component_file(comp, repo / "ipxact" / "crg_top.xml")
-    (repo / "rtl" / "crg_top.v").write_text(_rtl("crg_top", ports), encoding="utf-8")
     return vlnv
 
 
@@ -184,6 +202,8 @@ def main():
 
     top = ROOT / "repo_top"
     top.mkdir(parents=True, exist_ok=True)
+    (top / "rtl").mkdir(parents=True, exist_ok=True)
+    (top / "rtl" / "pad_cells.v").write_text(PAD_CELLS, encoding="utf-8")
     (top / "repo_top_info.yaml").write_text("name: repo_top\nvlnv: itg.demo:top:itg_demo_top:1.0.0\n", encoding="utf-8")
     dep_repos = []
     for _, r, _, _, _, _ in IPS:
@@ -219,8 +239,15 @@ def main():
     ws_lines = ["name: itg_demo", "workspace_dir: ${PWD}", "default_top: repo_top", "repos:"]
     for r in repo_names:
         ws_lines.append(f"  - {r}")
+    ws_lines.append("eda_dir: ${PWD}/eda_work")
     (ROOT / "workspace.yaml").write_text("\n".join(ws_lines) + "\n", encoding="utf-8")
     (ROOT / ".gitignore").write_text("build/\n.soc_itg/\n", encoding="utf-8")
+
+    from soc_itg.workspace import load_repo
+    from soc_itg.generators.filelist import generate_filelists
+    for r in repo_names:
+        generate_filelists(load_repo(ROOT / r))
+
     print("demo built at", ROOT)
 
 
