@@ -199,5 +199,5 @@
 | 2 | 时钟树 / 复位树 布局 | **两张独立图** | `crg-q-tree-layout.svg` |
 | 5 | merge 单元 | **2×1 矩形 `MERGE`**（复位用） | `crg-q-merge.svg` |
 | 6 | ICG 是否画 MCP | **不画**；MCP 只给复位（`RST_MCP`） | `crg-q-mcp.svg` |
-| 7 | 输入 / 输出端口符号 | **输入 = 向右大箭头**；**输出 = 方框**（代表 CRG 表里的一个 IP / 子系统） | `crg-q-ports.svg` |
+| 7 | 输入 / 输出端口符号 | **输入 = 向右大箭头**；**输出 = 方框，框内写 inst 名字**（来自 CRG 的 inst 连接关系：`soc.yaml` 里 crg 输出信号的 `loads`） | `crg-q-ports.svg` |
 | 8 | 行顺序 | **拓扑序** | `crg-q-roworder.svg` |
