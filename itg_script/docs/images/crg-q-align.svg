@@ -1,35 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="355" viewBox="0 0 780 355">
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="330" viewBox="0 0 780 330">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f77b4"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7f7f7f"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d62728"/></marker></defs>
-<text x="40" y="65.0" font-size="13" text-anchor="start" fill="#333">Q1  宽2x高1 的矩形,在行高3的行里怎么放?</text>
-<text x="40" y="105.0" font-size="11" text-anchor="start" fill="#1f77b4">A 居中: 端口 y=1.5, 落在行横线上</text>
-<rect x="40" y="165" width="300" height="150" fill="none" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"/>
-<line x1="40" y1="240.0" x2="340" y2="240.0" stroke="#9cc3e5" stroke-width="1.4" stroke-dasharray="6,4"/>
-<polygon points="70,165 120,190 120,290 70,315" fill="#e8f1fb" stroke="#1f77b4" stroke-width="2"/>
-<text x="95.0" y="252.5" font-size="8" text-anchor="middle" fill="#1f77b4">mux</text>
-<circle cx="70.0" cy="277.5" r="2.5" fill="#1f77b4"/>
-<circle cx="70.0" cy="202.5" r="2.5" fill="#1f77b4"/>
-<circle cx="120.0" cy="240.0" r="2.5" fill="#1f77b4"/>
-<circle cx="95.0" cy="177.5" r="2.5" fill="#7f7f7f"/>
-<line x1="120.0" y1="240.0" x2="160.0" y2="240.0" stroke="#1f77b4" stroke-width="1.6"/>
-<rect x="160.0" y="215.0" width="100.0" height="50.0" fill="#fbfbfb" stroke="#2ca02c" stroke-width="2"/>
-<text x="210.00000000000003" y="244.0" font-size="11" text-anchor="middle" fill="#222">/2</text>
-<circle cx="160.0" cy="240.0" r="3.5" fill="#1f77b4"/>
-<circle cx="260.0" cy="240.0" r="3.5" fill="#1f77b4"/>
-<text x="270.0" y="234.0" font-size="10" text-anchor="start" fill="#2ca02c">端口 y=1.5 ✓</text>
-<text x="440.0" y="105.0" font-size="11" text-anchor="start" fill="#d62728">B 贴底: 端口 y=0.5, 与行横线错开</text>
-<rect x="390" y="165" width="300" height="150" fill="none" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"/>
-<line x1="390" y1="240.0" x2="690" y2="240.0" stroke="#9cc3e5" stroke-width="1.4" stroke-dasharray="6,4"/>
-<polygon points="420,165 470,190 470,290 420,315" fill="#e8f1fb" stroke="#1f77b4" stroke-width="2"/>
-<text x="445.0" y="252.5" font-size="8" text-anchor="middle" fill="#1f77b4">mux</text>
-<circle cx="420.0" cy="277.5" r="2.5" fill="#1f77b4"/>
-<circle cx="420.0" cy="202.5" r="2.5" fill="#1f77b4"/>
-<circle cx="470.0" cy="240.0" r="2.5" fill="#1f77b4"/>
-<circle cx="445.0" cy="177.5" r="2.5" fill="#7f7f7f"/>
-<line x1="470.0" y1="240.0" x2="510.0" y2="240.0" stroke="#1f77b4" stroke-width="1.6"/>
-<rect x="510.0" y="265.0" width="100.0" height="50.0" fill="#fbfbfb" stroke="#2ca02c" stroke-width="2"/>
-<text x="560.0" y="294.0" font-size="11" text-anchor="middle" fill="#222">/2</text>
-<circle cx="510.0" cy="290.0" r="3.5" fill="#1f77b4"/>
-<circle cx="610.0" cy="290.0" r="3.5" fill="#1f77b4"/>
-<text x="620.0" y="284.0" font-size="10" text-anchor="start" fill="#d62728">端口 y=0.5 ✗</text>
+<text x="40" y="65.0" font-size="12" text-anchor="start" fill="#2ca02c">Q1  ✔ 选定 A: 矩形(2x1) 居中于行高3, 端口 y=1.5 与行横线重合</text>
+<rect x="40" y="140" width="300" height="150" fill="none" stroke="#ddd" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="40" y1="215.0" x2="340" y2="215.0" stroke="#9cc3e5" stroke-width="1.4" stroke-dasharray="6,4"/>
+<polygon points="70,140 120,165 120,265 70,290" fill="#e8f1fb" stroke="#1f77b4" stroke-width="2"/>
+<text x="95.0" y="227.5" font-size="8" text-anchor="middle" fill="#1f77b4">mux</text>
+<line x1="120.0" y1="215.0" x2="160.0" y2="215.0" stroke="#1f77b4" stroke-width="1.6"/>
+<rect x="160.0" y="190.0" width="100.0" height="50.0" fill="#fbfbfb" stroke="#2ca02c" stroke-width="2"/>
+<text x="210.00000000000003" y="219.0" font-size="11" text-anchor="middle" fill="#222">/2</text>
+<circle cx="160.0" cy="215.0" r="3.5" fill="#1f77b4"/>
+<circle cx="260.0" cy="215.0" r="3.5" fill="#1f77b4"/>
+<text x="270.0" y="209.0" font-size="10" text-anchor="start" fill="#2ca02c">端口 y=1.5 ✓ 与行横线重合</text>
+<text x="40" y="262.5" font-size="10" text-anchor="start" fill="#888">行高 3 (y 0..3); 矩形 2x1 位于 y=1..2</text>
 </svg>
