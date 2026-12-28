@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="305" viewBox="0 0 730 305">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f77b4"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7f7f7f"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d62728"/></marker></defs>
+<text x="40" y="65.0" font-size="13" text-anchor="start" fill="#333">Q4  行内 x 间距取多少? (mux 宽1, div 宽2)</text>
+<line x1="40" y1="190.0" x2="665.0" y2="190.0" stroke="#9cc3e5" stroke-width="1.4" stroke-dasharray="6,4"/>
+<polygon points="50,115 100,140 100,240 50,265" fill="#e8f1fb" stroke="#1f77b4" stroke-width="2"/>
+<text x="75.0" y="202.5" font-size="8" text-anchor="middle" fill="#1f77b4">mux</text>
+<circle cx="50.0" cy="227.5" r="2.5" fill="#1f77b4"/>
+<circle cx="50.0" cy="152.5" r="2.5" fill="#1f77b4"/>
+<circle cx="100.0" cy="190.0" r="2.5" fill="#1f77b4"/>
+<circle cx="75.0" cy="127.5" r="2.5" fill="#7f7f7f"/>
+<rect x="150.0" y="165.0" width="100.0" height="50.0" fill="#fbfbfb" stroke="#2ca02c" stroke-width="2"/>
+<text x="200.0" y="194.0" font-size="11" text-anchor="middle" fill="#222">/2</text>
+<rect x="350.0" y="165.0" width="99.99999999999994" height="50.0" fill="#fbfbfb" stroke="#2ca02c" stroke-width="2"/>
+<text x="399.99999999999994" y="194.0" font-size="11" text-anchor="middle" fill="#222">/4</text>
+<line x1="100.0" y1="190.0" x2="150.0" y2="190.0" stroke="#1f77b4" stroke-width="1.6"/>
+<line x1="250.0" y1="190.0" x2="350.0" y2="190.0" stroke="#1f77b4" stroke-width="1.6"/>
+<line x1="100.0" y1="230.0" x2="150.0" y2="230.0" stroke="#888" stroke-width="1"/>
+<line x1="100.0" y1="235.0" x2="100.0" y2="225.0" stroke="#888" stroke-width="1"/>
+<line x1="150.0" y1="235.0" x2="150.0" y2="225.0" stroke="#888" stroke-width="1"/>
+<text x="125.00000000000001" y="247.5" font-size="9" text-anchor="middle" fill="#888">间距 1</text>
+<line x1="250.0" y1="230.0" x2="350.0" y2="230.0" stroke="#888" stroke-width="1"/>
+<line x1="250.0" y1="235.0" x2="250.0" y2="225.0" stroke="#888" stroke-width="1"/>
+<line x1="350.0" y1="235.0" x2="350.0" y2="225.0" stroke="#888" stroke-width="1"/>
+<text x="300.0" y="247.5" font-size="9" text-anchor="middle" fill="#888">间距 1</text>
+<text x="50.0" y="140.0" font-size="9" text-anchor="start" fill="#666">cell 宽 1</text>
+<text x="150.0" y="140.0" font-size="9" text-anchor="start" fill="#666">cell 宽 2</text>
+<text x="40" y="95.0" font-size="11" text-anchor="start" fill="#666">规则: x_next = x_cur + 本单元宽 + 间距(1)</text>
+</svg>
