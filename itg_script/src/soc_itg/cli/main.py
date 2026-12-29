@@ -7,7 +7,7 @@ from pathlib import Path
 from .. import __version__, SCHEMA_VERSION
 from ..ipxact import read_component
 from ..assemble import assemble
-from ..checkers import run_checks
+from ..pipeline import compile_design
 from ..model import SoC, MemoryMap
 from ..generators.top_rtl import generate_top_rtl
 from ..generators.csr import generate_csr_header
@@ -57,17 +57,24 @@ def _build_connectivity(paths):
     pinmux = PinmuxModel.model_validate_json(pm_path.read_text(encoding="utf-8")) if pm_path.exists() else None
     tc_path = paths["root"] / "build" / "topcsr.json"
     topcsr = TopCSR.model_validate_json(tc_path.read_text(encoding="utf-8")) if tc_path.exists() else None
-    netlist = build_netlist(soc, pinmux, topcsr, tool_version=__version__)
+    netlists = compile_design(paths["root"], soc, pinmux, topcsr)
+    top_nl = netlists.get(soc.top)
+    if not top_nl:
+        raise ValueError(f"top netlist '{soc.top}' not found in compile results")
     out = paths["root"] / "build" / "connectivity.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(netlist.model_dump_json(indent=2), encoding="utf-8")
-    return netlist
+    out.write_text(top_nl.model_dump_json(indent=2), encoding="utf-8")
+    return top_nl
 
 
 def cmd_connect(args):
     paths = _paths(args.project)
-    netlist = _build_connectivity(paths)
-    print(f"[connect] ports={len(netlist.ports)} instances={len(netlist.instances)} nets={len(netlist.nets)} -> {paths['root'] / 'build' / 'connectivity.json'}")
+    try:
+        netlist = _build_connectivity(paths)
+        print(f"[connect] ports={len(netlist.ports)} instances={len(netlist.instances)} nets={len(netlist.nets)} -> {paths['root'] / 'build' / 'connectivity.json'}")
+    except Exception as exc:
+        print(f"[connect] failed: {exc}")
+        return 1
     return 0
 
 
@@ -109,25 +116,76 @@ def cmd_assemble(args):
 
 def cmd_check(args):
     paths = _paths(args.project)
-    soc = SoC.model_validate_json(paths["soc"].read_text(encoding="utf-8"))
-    findings = run_checks(soc)
-    paths["findings"].parent.mkdir(parents=True, exist_ok=True)
-    paths["findings"].write_text(json.dumps({"schema_version": SCHEMA_VERSION, "findings": findings}, indent=2), encoding="utf-8")
-    for f in findings:
-        print(f"  [{f['level']}] {f['code']}: {f['msg']}")
-    errors = [f for f in findings if f["level"] == "error"]
-    print(f"[check] {len(findings)} finding(s), {len(errors)} error(s)")
-    return 1 if errors else 0
+    soc_path = paths["soc"]
+    if not soc_path.exists():
+        print(f"[check] error: {soc_path} not found")
+        return 1
+    soc = SoC.model_validate_json(soc_path.read_text(encoding="utf-8"))
+
+    pm_path = paths["root"] / "build" / "pinmux.json"
+    pinmux = PinmuxModel.model_validate_json(pm_path.read_text(encoding="utf-8")) if pm_path.exists() else None
+    tc_path = paths["root"] / "build" / "topcsr.json"
+    topcsr = TopCSR.model_validate_json(tc_path.read_text(encoding="utf-8")) if tc_path.exists() else None
+
+    try:
+        compile_design(paths["root"], soc, pinmux, topcsr)
+    except ValueError as exc:
+        print(f"[check] compile failed: {exc}")
+        return 1
+    except Exception as exc:
+        print(f"[check] unexpected error: {exc}")
+        return 1
+
+    findings_path = paths["findings"]
+    if findings_path.exists():
+        data = json.loads(findings_path.read_text(encoding="utf-8"))
+        findings = data.get("findings", [])
+        for f in findings:
+            print(f"  [{f['level']}] {f['code']}: {f['msg']}")
+        errors = [f for f in findings if f["level"] == "error"]
+        print(f"[check] {len(findings)} finding(s), {len(errors)} error(s)")
+        if errors:
+            return 1
+
+    return 0
 
 
 def cmd_generate(args):
     paths = _paths(args.project)
-    soc = SoC.model_validate_json(paths["soc"].read_text(encoding="utf-8"))
-    gen = getattr(args, "gen", "all") or "all"
-    generated = paths["generated"]
-    rtl = generated / "rtl"
-    rtl.mkdir(parents=True, exist_ok=True)
-    made = []
+    soc_path = paths["soc"]
+    if not soc_path.exists():
+        print(f"[generate] error: {soc_path} not found")
+        return 1
+    soc = SoC.model_validate_json(soc_path.read_text(encoding="utf-8"))
+
+    pm_path = paths["root"] / "build" / "pinmux.json"
+    pinmux = PinmuxModel.model_validate_json(pm_path.read_text(encoding="utf-8")) if pm_path.exists() else None
+    tc_path = paths["root"] / "build" / "topcsr.json"
+    topcsr = TopCSR.model_validate_json(tc_path.read_text(encoding="utf-8")) if tc_path.exists() else None
+
+    try:
+        netlists = compile_design(paths["root"], soc, pinmux, topcsr)
+        conn_path = paths["root"] / "build" / "connectivity.json"
+        conn_path.parent.mkdir(parents=True, exist_ok=True)
+        top_nl = netlists.get(soc.top)
+        if top_nl:
+            conn_path.write_text(top_nl.model_dump_json(indent=2), encoding="utf-8")
+
+        gen = getattr(args, "gen", "all") or "all"
+        generated = paths["generated"]
+        rtl = generated / "rtl"
+        made = []
+        if gen in ("top", "csr", "pinmux", "all"):
+            rtl.mkdir(parents=True, exist_ok=True)
+        if gen in ("top", "all"):
+            for name, nl in netlists.items():
+                target = rtl / f"{name}.v"
+                target.write_text(emit_netlist(nl), encoding="utf-8")
+                made.append(target)
+    except Exception as exc:
+        print(f"[generate] compile failed: {exc}")
+        return 1
+
     if gen in ("csr", "all"):
         csr_dir = generated / "csr"
         csr_dir.mkdir(parents=True, exist_ok=True)
@@ -151,14 +209,6 @@ def cmd_generate(args):
                 target = rtl / f"{soc.top}_top_regs.v"
                 target.write_text(generate_regblock(f"{soc.top}_top_regs", topcsr.memory_map), encoding="utf-8")
                 made.append(target)
-    if gen in ("top", "all"):
-        nl_path = paths["root"] / "build" / "connectivity.json"
-        if not nl_path.exists():
-            _build_connectivity(paths)
-        netlist = Netlist.model_validate_json(nl_path.read_text(encoding="utf-8"))
-        target = rtl / f"{soc.top}.v"
-        target.write_text(emit_netlist(netlist), encoding="utf-8")
-        made.append(target)
     if gen in ("pinmux", "all"):
         pm_path = paths["root"] / "build" / "pinmux.json"
         if pm_path.exists():
@@ -335,18 +385,23 @@ def cmd_itg(args):
     from ..integrate import plan_integration
     paths = _paths(args.project)
     ws, repo, repos = plan_integration(paths["root"])
-    stages = [cmd_parse, cmd_assemble, cmd_pinmux, cmd_topcsr, cmd_crg, cmd_check, cmd_connect, cmd_generate, cmd_filelist, cmd_hier]
+    stages = [cmd_parse, cmd_assemble, cmd_pinmux, cmd_topcsr, cmd_crg, cmd_check, cmd_connect, cmd_generate, cmd_filelist]
     original = args.project
-    for target in repos:
-        print(f"[itg] integrate '{target.name}'")
-        args.project = str(target.path)
-        for step in stages:
-            try:
-                step(args)
-            except Exception as exc:
-                print(f"[itg] skip {step.__name__}@{target.name}: {exc}")
-    args.project = original
-    return 0
+    try:
+        for target in repos:
+            print(f"[itg] integrate '{target.name}'")
+            args.project = str(target.path)
+            for step in stages:
+                try:
+                    rc = step(args)
+                except Exception as exc:
+                    print(f"[itg] error {step.__name__}@{target.name}: {exc}")
+                    return 1
+                if rc:
+                    return rc
+        return 0
+    finally:
+        args.project = original
 
 
 def cmd_ipgen(args):
@@ -374,6 +429,10 @@ def cmd_build(args):
 def cmd_pinmux(args):
     paths = _paths(args.project)
     repo = load_repo(paths["root"])
+    out = paths["root"] / "build" / "pinmux.json"
+    if out.exists():
+        out.unlink()
+
     specs = []
     if getattr(args, "file", None):
         specs = [Path(args.file)]
@@ -384,24 +443,41 @@ def cmd_pinmux(args):
     if not specs:
         print("[pinmux] no input")
         return 0
-    models = [read_pinmux(str(s)) for s in specs]
-    pinmux = models[0] if len(models) == 1 else merge_pinmux(models)
-    findings = validate_pinmux(pinmux)
-    out = paths["root"] / "build" / "pinmux.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(pinmux.model_dump_json(indent=2), encoding="utf-8")
-    for f in findings:
-        print(f"  [{f['level']}] {f['code']}: {f['msg']}")
-    errors = [f for f in findings if f["level"] == "error"]
-    print(f"[pinmux] {len(specs)} spec(s), pads={len(pinmux.pads)} -> {out}")
-    print(f"[pinmux] {len(findings)} finding(s), {len(errors)} error(s)")
-    return 1 if errors else 0
+
+    try:
+        models = [read_pinmux(str(s)) for s in specs]
+        pinmux = models[0] if len(models) == 1 else merge_pinmux(models)
+        findings = validate_pinmux(pinmux)
+
+        errors = [f for f in findings if f["level"] == "error"]
+        for f in findings:
+            print(f"  [{f['level']}] {f['code']}: {f['msg']}")
+
+        if errors:
+            print(f"[pinmux] {len(specs)} spec(s), {len(findings)} finding(s), {len(errors)} error(s)")
+            return 1
+
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(pinmux.model_dump_json(indent=2), encoding="utf-8")
+        print(f"[pinmux] {len(specs)} spec(s), pads={len(pinmux.pads)} -> {out}")
+        return 0
+    except Exception as exc:
+        print(f"[pinmux] error: {exc}")
+        return 1
 
 
 def cmd_topcsr(args):
     paths = _paths(args.project)
     repo = load_repo(paths["root"])
-    soc = SoC.model_validate_json(paths["soc"].read_text(encoding="utf-8"))
+    out = paths["root"] / "build" / "topcsr.json"
+    if out.exists():
+        out.unlink()
+
+    soc_path = paths["soc"]
+    if not soc_path.exists():
+        print("[topcsr] error: build/soc.json not found (run assemble first)")
+        return 1
+    soc = SoC.model_validate_json(soc_path.read_text(encoding="utf-8"))
     module = f"{soc.top}_top_regs"
     specs = []
     if getattr(args, "file", None):
@@ -413,13 +489,17 @@ def cmd_topcsr(args):
     if not specs:
         print("[topcsr] no input")
         return 0
-    models = [read_topcsr(str(s), module=module) for s in specs]
-    topcsr = models[0] if len(models) == 1 else merge_topcsr(models, module=module)
-    out = paths["root"] / "build" / "topcsr.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(topcsr.model_dump_json(indent=2), encoding="utf-8")
-    print(f"[topcsr] {len(specs)} spec(s), regs={len(topcsr.memory_map.registers)} bindings={len(topcsr.bindings)} -> {out}")
-    return 0
+
+    try:
+        models = [read_topcsr(str(s), module=module) for s in specs]
+        topcsr = models[0] if len(models) == 1 else merge_topcsr(models, module=module)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(topcsr.model_dump_json(indent=2), encoding="utf-8")
+        print(f"[topcsr] {len(specs)} spec(s), regs={len(topcsr.memory_map.registers)} bindings={len(topcsr.bindings)} -> {out}")
+        return 0
+    except Exception as exc:
+        print(f"[topcsr] error: {exc}")
+        return 1
 
 
 def cmd_crg(args):
@@ -509,35 +589,7 @@ def cmd_create(args):
 
 
 def cmd_hier(args):
-    paths = _paths(args.project)
-    repo = load_repo(paths["root"])
-    design = (repo.soc or {}).get("design", {}) or {}
-    instances = [dict(i) for i in design.get("instances", [])]
-    connections = list(design.get("connections", []))
-    from ..ipxact.resolve import repo_components
-    try:
-        comps = repo_components(repo)
-    except Exception:
-        comps = {}
-    for spec in instances:
-        if "module" in spec:
-            continue
-        comp = comps.get(spec.get("vlnv"))
-        if comp is not None:
-            spec["module"] = comp.vlnv.split(":")[2]
-            spec["ports"] = [{"name": p.name, "direction": p.direction, "width": p.width} for p in comp.ports]
-        else:
-            spec["module"] = spec["name"]
-    from ..hierarchical import build_hierarchy, emit_hierarchy
-    modules, top = build_hierarchy(instances, connections, top_name=design.get("name"))
-    texts = emit_hierarchy(modules)
-    outdir = paths["root"] / "generated" / "rtl"
-    outdir.mkdir(parents=True, exist_ok=True)
-    for name, text in texts.items():
-        target = outdir / f"{name}_hier.v"
-        target.write_text(text, encoding="utf-8")
-        print(f"[hier] -> {target}")
-    return 0
+    return cmd_generate(argparse.Namespace(**{**vars(args), "gen": "top"}))
 
 
 def cmd_release(args):
