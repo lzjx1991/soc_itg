@@ -7,8 +7,11 @@ TIE_LITERALS = {"1'b0", "0", "1'b1", "1"}
 
 class Instance(BaseModel):
     name: str
-    vlnv: str
+    vlnv: str = ""
+    repo: str = ""
     params: dict = Field(default_factory=dict)
+    integrate: bool = False
+    children: list[Instance] = Field(default_factory=list, exclude=True)
 
 
 class Connection(BaseModel):
@@ -26,6 +29,8 @@ class Connection(BaseModel):
     net: str = ""
     driver: str = ""
     loads: list[str] = Field(default_factory=list)
+    origin: str = ""
+    feedthrough: list[str] = Field(default_factory=list)
 
     def kind(self) -> str:
         if self.driver and self.loads:
