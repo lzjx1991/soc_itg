@@ -86,13 +86,28 @@ connections:
   - cpu0.dbg = none                    # 悬空:.dbg()
   - { driver: crg0.rst_sync, loads: [cpu0.m_axi_aresetn, axi_ic.s_axi_aresetn] }   # 广播(一驱多)
   - { a: [uart0.irq, gpio0.irq, dma0.done], b: cpu0.irq_bus }                        # 拼接(多单bit → bus)
+  - insta.a = instc.c [feedthrough instb]                                            # 穿透连接
 ```
 
-推断规则：有 `driver`+`loads` → 广播；任一侧为列表 → 拼接；`b` 为 `1'b0/1'b1` → tie；
-`b` 为 `none` → 悬空；其余字符串 → 接口/直连。
+推断规则：有 `driver`+`loads` → 广播；任一侧为列表 → 拼接；方括号内含 `feedthrough` → 穿透；`b` 为 `1'b0/1'b1` → tie；`b` 为 `none` → 悬空；其余字符串 → 接口/直连。
 
 - **广播**：driver 是唯一驱动，`loads` 全部接同一根网（典型 clock/reset）。
-- **拼接**：列表第 0 项 = bus 的 **bit0（LSB）**，生成 `assign bus = {dN, …, d1, d0};`。
+- **拼接**：
+    - **旧版 YAML 列表**（如 `{a: [d0, d1], b: bus}`）：仍然保持首项为 **LSB (bit0)**。
+    - **新版字符串花括号拼接**（如 `bus = {dN, ..., d0}`）：遵循 Verilog 习惯，从 **MSB 到 LSB**。支持 Split 与 Fanout。
+- **穿透 (Feedthrough)**：语法为 `insta.a = instc.c [feedthrough instb]`。
+    - **Bundle 处理**：自动处理各逻辑成员，`ready` 等握手信号方向自动反转。
+    - **端口要求**：如果 `a` 是 Bundle 且包含 `DATA` 逻辑位，穿透实例 `instb` 必须暴露 `i_ft_insta_a_DATA` 和 `o_ft_insta_a_DATA`。
+    - **说明**：基于现有 IP-XACT bus map，物理验证需独立进行。设置 `integrate: false` 的实例只能使用其公开端口。
+
+## 时钟方案 (Clock Plan)
+
+工具自动加载项目 `crg/` 目录下的配置，支持逗号或换行符分隔。支持点分路径。
+示例：`peri.timer.pclk, peri.wdt.pclk`, `top_cfg CRG_INSTANCE`。
+
+## 生成说明
+
+所有输入配置（Excel / YAML）在生成前均会进行合法性检查。
 
 ## 信号命名规范（不加 `net_` 前缀）
 
