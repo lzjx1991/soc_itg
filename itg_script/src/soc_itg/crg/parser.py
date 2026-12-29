@@ -11,7 +11,7 @@ SHEET_COLS = {
     "ports":      ({"NAME", "KIND"}, {"FREQ_MHZ", "DESC"}),
     "clock_plan": ({"NAME", "TYPE", "PARENT"},
                    {"PARENT2", "RATIO_DEF", "RATIO_MAX", "GATE", "HW_EN",
-                    "RST", "EXPORT", "DESC"}),
+                    "RST", "EXPORT", "LOADS", "DESC"}),
     "reset_plan": ({"NAME", "TYPE"},
                    {"PARENT", "HW_SRC", "SW", "CLK", "MCP", "EXPORT", "DESC"}),
     "reg_map":    ({"ADDR", "REG", "FIELD", "MSB", "LSB", "ACCESS", "RESET"},
@@ -212,6 +212,7 @@ def parse(path):
             cfg[s(r, "KEY")] = s(r, "VALUE")
     module = cfg.get("MODULE", "")
     version = cfg.get("VERSION", "")
+    crg_instance = cfg.get("CRG_INSTANCE") or None
     if not module:
         issues.append("top_cfg: MODULE is required")
     if not version:
@@ -233,13 +234,20 @@ def parse(path):
         loc = f"clock_plan row {r['_row']}"
         ratio = to_int(s(r, "RATIO_DEF"), "RATIO_DEF", loc, issues)
         ratio_max = to_int(s(r, "RATIO_MAX"), "RATIO_MAX", loc, issues)
+
+        loads_raw = s(r, "LOADS")
+        loads = []
+        if loads_raw:
+            loads = [x.strip() for x in loads_raw.replace("\n", ",").split(",") if x.strip()]
+
         clocks.append(ClkNode(
             name=s(r, "NAME"), type=s(r, "TYPE").lower(), parent=s(r, "PARENT"),
             parent2=s(r, "PARENT2") or None, ratio=ratio, ratio_max=ratio_max,
             gate=parse_gate(s(r, "GATE"), loc, issues),
             hw_en=s(r, "HW_EN") or None,
-            rst=s(r, "RST") or None, desc=s(r, "DESC"),
-            exported=parse_export(s(r, "EXPORT"), loc, issues)))
+            rst=s(r, "RST") or None,
+            exported=parse_export(s(r, "EXPORT"), loc, issues),
+            loads=loads, loc=loc, desc=s(r, "DESC")))
     # auto control-field convention: <node>_cfg.en / .sel / .ratio
     for c in clocks:
         if c.gate:
@@ -297,6 +305,7 @@ def parse(path):
     if issues:
         raise CrgError(issues)
     m = Model(module=module, version=version, input_path=path,
+              crg_instance=crg_instance,
               ports=ports, clocks=clocks, resets=resets, regs=regs)
     _derive_regs(m, clocks, resets, issues)
     m.regs.sort(key=lambda r: r.addr)

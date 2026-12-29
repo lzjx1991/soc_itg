@@ -101,6 +101,8 @@ class ClkNode:
     ratio_field: Optional[str] = None
     rst: Optional[str] = None        # reset for node internals, None = default
     exported: bool = True            # False = internal only, no top port
+    loads: List[str] = dfield(default_factory=list)
+    loc: str = ""
     desc: str = ""
 
     @property
@@ -134,6 +136,7 @@ class Model:
     module: str
     version: str
     input_path: str
+    crg_instance: Optional[str] = None
     ports: List[Port] = dfield(default_factory=list)
     clocks: List[ClkNode] = dfield(default_factory=list)
     resets: List[RstNode] = dfield(default_factory=list)
