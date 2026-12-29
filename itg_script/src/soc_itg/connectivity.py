@@ -1,6 +1,7 @@
 from .model import SoC
 from .model.ir import Component
-from .model.netlist import Netlist, Net, Endpoint, PortSpec, InstanceSpec, TieBinding, Assign
+from .model.netlist import Netlist, Net, Endpoint, PortSpec, InstanceSpec
+from .routing import lower_connections
 from .pinmux.model import Pinmux
 from .model.topcsr import TopCSR
 
@@ -23,7 +24,7 @@ def _pad_key(name):
 
 
 def _split(endpoint):
-    return tuple(endpoint.split(".", 1)) if "." in endpoint else (endpoint, "")
+    return tuple(endpoint.rsplit(".", 1)) if "." in endpoint else (endpoint, "")
 
 
 def _module_of(comp: Component | None):
@@ -87,37 +88,6 @@ def _add_pad_ports_and_nets(pinmux: Pinmux, netlist: Netlist):
         ]))
 
 
-def _add_interconnections(soc: SoC, netlist: Netlist, used: set):
-    for conn in soc.connections:
-        if conn.kind() != "interconnection":
-            continue
-        a_inst, a_if = _split(conn.a)
-        b_inst, b_if = _split(conn.b)
-        a_comp = soc.component_of(a_inst)
-        b_comp = soc.component_of(b_inst)
-        if a_comp is None or b_comp is None:
-            continue
-        a_bi = a_comp.bus_if(a_if)
-        b_bi = b_comp.bus_if(b_if)
-        if a_bi is None or b_bi is None:
-            continue
-        for logical, a_phys in a_bi.port_maps.items():
-            if logical not in b_bi.port_maps:
-                continue
-            b_phys = b_bi.port_maps[logical]
-            a_port = a_comp.port(a_phys)
-            b_port = b_comp.port(b_phys)
-            width = a_port.width if a_port else 1
-            endpoints = []
-            if a_port is not None:
-                endpoints.append(Endpoint(instance=a_inst, port=a_phys, direction=a_port.direction))
-                used.add((a_inst, a_phys))
-            if b_port is not None:
-                endpoints.append(Endpoint(instance=b_inst, port=b_phys, direction=b_port.direction))
-                used.add((b_inst, b_phys))
-            netlist.nets.append(Net(name=f"{_san(a_inst)}_{_san(a_if)}_{_san(logical)}", width=width, endpoints=endpoints))
-
-
 def _add_pinmux_ip_nets(soc: SoC, pinmux: Pinmux, netlist: Netlist, used: set):
     cells = []
     for entry in pinmux.function_share:
@@ -172,117 +142,17 @@ def _add_top_regs_instance(soc: SoC, topcsr: TopCSR, netlist: Netlist, module_na
             ))
 
 
-def _add_ties(soc: SoC, netlist: Netlist, used: set):
-    for conn in soc.connections:
-        kind = conn.kind()
-        if kind not in ("tie", "unconnect"):
-            continue
-        inst, port = _split(conn.a)
-        if not inst or not port or soc.instance(inst) is None:
-            continue
-        if (inst, port) in used:
-            continue
-        used.add((inst, port))
-        if kind == "tie":
-            netlist.ties.append(TieBinding(instance=inst, port=port, value=conn.tie_value()))
-
-
-def _add_direct(soc: SoC, netlist: Netlist, used: set):
-    for conn in soc.connections:
-        if conn.kind() != "interconnection":
-            continue
-        if "." not in conn.a or "." not in conn.b:
-            continue
-        a_inst, a_port = _split(conn.a)
-        b_inst, b_port = _split(conn.b)
-        a_comp = soc.component_of(a_inst)
-        b_comp = soc.component_of(b_inst)
-        if a_comp is None or b_comp is None:
-            continue
-        if a_comp.bus_if(a_port) is not None or b_comp.bus_if(b_port) is not None:
-            continue
-        a_p = a_comp.port(a_port)
-        b_p = b_comp.port(b_port)
-        if a_p is None or b_p is None:
-            continue
-        netlist.nets.append(Net(name=f"{_san(a_inst)}_{_san(a_port)}", width=a_p.width, endpoints=[
-            Endpoint(instance=a_inst, port=a_port, direction=a_p.direction),
-            Endpoint(instance=b_inst, port=b_port, direction=b_p.direction),
-        ]))
-        used.add((a_inst, a_port))
-        used.add((b_inst, b_port))
-
-
-def _add_adhoc(soc: SoC, netlist: Netlist, used: set):
-    for conn in soc.connections:
-        if conn.kind() != "fanout" or not conn.driver:
-            continue
-        d_inst, d_port = _split(conn.driver)
-        d_comp = soc.component_of(d_inst)
-        if d_comp is None or d_comp.port(d_port) is None:
-            continue
-        endpoints = [Endpoint(instance=d_inst, port=d_port, direction=d_comp.port(d_port).direction)]
-        width = d_comp.port(d_port).width
-        for load in conn.loads:
-            l_inst, l_port = _split(load)
-            l_comp = soc.component_of(l_inst)
-            if l_comp is None or l_comp.port(l_port) is None:
-                continue
-            endpoints.append(Endpoint(instance=l_inst, port=l_port, direction=l_comp.port(l_port).direction))
-            used.add((l_inst, l_port))
-        used.add((d_inst, d_port))
-        netlist.nets.append(Net(name=f"{_san(d_inst)}_{_san(d_port)}", width=width, endpoints=endpoints))
-
-
-def _add_concat(soc: SoC, netlist: Netlist, used: set):
-    for conn in soc.connections:
-        if conn.kind() != "concat":
-            continue
-        sources, target = (conn.a, conn.b) if isinstance(conn.a, list) else (conn.b, conn.a)
-        if not isinstance(target, str) or "." not in target:
-            continue
-        t_inst, t_port = _split(target)
-        t_comp = soc.component_of(t_inst)
-        t_p = t_comp.port(t_port) if t_comp is not None else None
-        if t_p is None:
-            continue
-        t_net = f"{_san(t_inst)}_{_san(t_port)}"
-        netlist.nets.append(Net(name=t_net, width=t_p.width, endpoints=[
-            Endpoint(instance=t_inst, port=t_port, direction=t_p.direction),
-        ]))
-        used.add((t_inst, t_port))
-        exprs = []
-        for src in sources:
-            if not isinstance(src, str) or "." not in src:
-                continue
-            s_inst, s_port = _split(src)
-            s_comp = soc.component_of(s_inst)
-            s_p = s_comp.port(s_port) if s_comp is not None else None
-            if s_p is None:
-                continue
-            s_net = f"{_san(s_inst)}_{_san(s_port)}"
-            netlist.nets.append(Net(name=s_net, width=s_p.width, endpoints=[
-                Endpoint(instance=s_inst, port=s_port, direction=s_p.direction),
-            ]))
-            used.add((s_inst, s_port))
-            exprs.append(s_net)
-        if exprs:
-            netlist.assigns.append(Assign(target=t_net, expr="{" + ", ".join(reversed(exprs)) + "}"))
-
-
 def build_netlist(soc: SoC, pinmux: Pinmux | None = None, topcsr: TopCSR | None = None, pinmux_module: str | None = None, topcsr_module: str | None = None, tool_version="0.1.0"):
+    from .feedthrough import expand_connections
+
+    connections = expand_connections(soc)
     netlist = Netlist(top=soc.top, tool_version=tool_version)
     _add_instances(soc, netlist)
-    used = set()
     module_name = pinmux_module or f"{soc.top}_pinmux"
     if pinmux is not None:
         _add_pinmux_instance(soc, pinmux, netlist, module_name)
         _add_pad_ports_and_nets(pinmux, netlist)
-    _add_adhoc(soc, netlist, used)
-    _add_concat(soc, netlist, used)
-    _add_interconnections(soc, netlist, used)
-    _add_direct(soc, netlist, used)
-    _add_ties(soc, netlist, used)
+    used = lower_connections(soc, connections, netlist)
     if pinmux is not None:
         _add_pinmux_ip_nets(soc, pinmux, netlist, used)
     if topcsr is not None:
