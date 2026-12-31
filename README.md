@@ -6,6 +6,9 @@ SoC 集成工具（ITG）与集成 demo。
 |------|------|
 | `itg_script/` | 集成脚本（工具本体，含 CRG 引擎）→ 详见 [`itg_script/README.md`](itg_script/README.md) |
 | `itg_demo/` | 集成 demo（11 个 repo + `build_demo.py`） |
+| `design/` | 可选的 [SiliconForge Design](design/README.md) 子模块，独立 CLI 与 AI 设计能力，目前包含 NoC |
+
+仅使用现有 ITG 时不需要初始化 `design/`。使用设计工具时执行 `git submodule update --init design`，按子模块 README 准备 Python 环境，通过 `design/bin/sf-design noc --help` 查看入口。主仓库通过 gitlink 固定已验证版本；升级时在子模块上游发布后，单独评审指针变更。
 
 ## 快速开始
 
